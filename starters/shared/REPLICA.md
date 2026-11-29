@@ -70,6 +70,14 @@ Publishing needs a configured repository and its existing `.github/workflows/rep
 
 Follow the [publishing instructions](REPLICA-AGENTS.md#publishing). Include task-related local changes in focused commits and leave unrelated work untouched. Verify the checkout, current non-default task branch and `origin`; use the existing push workflow. Preserve metadata, register the discovered branch through the canvas, wait for Hub to import the Build matching the pushed commit, and return that Build's exact URL. Preserve entry-page checks and report unverified landing pages.
 
+### Publish to Vercel instead of Hub
+
+Vercel can build and host each prototype branch and collect comments on it, without Hub. This repository's `vercel.json` tells Vercel to run `npm run build`, publish `dist`, and send page routes to the app. Keep it when you change the app.
+
+A repository maintainer connects the repository once: in Vercel, choose **Add New → Project**, import this repository and deploy without changing the build settings. After that, every pushed branch gets a preview link, and reviewers comment on it with the Vercel toolbar. Previews open at `/`; add the `startPage` route from `.prototype` to links you share. See the [Vercel guide](https://github.com/nshank/of-replica/blob/main/docs/vercel.md) for access, sharing and troubleshooting.
+
+Vercel previews do not show Replica's **Options** panel or Hub comments; each preview uses the prototype's default options.
+
 ## Set the start page
 
 Save the initial preview route in the repository-root `.prototype` file and commit it with the prototype:

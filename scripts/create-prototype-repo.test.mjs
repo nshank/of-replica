@@ -151,6 +151,16 @@ function assertBrowserSetup(repository) {
   assertLocalLinks(join(repository, "README.md"), repository, true)
 }
 
+function assertVercelSetup(repository) {
+  const vercel = JSON.parse(readFileSync(join(repository, "vercel.json"), "utf8"))
+  assert.equal(vercel.framework, null)
+  assert.equal(vercel.buildCommand, "npm run build")
+  assert.equal(vercel.outputDirectory, "dist")
+  assert.deepEqual(vercel.rewrites, [{ source: "/((?!assets/).*)", destination: "/index.html" }])
+  const manifest = JSON.parse(readFileSync(join(repository, "package.json"), "utf8"))
+  assert.equal(typeof manifest.scripts?.build, "string")
+}
+
 function assertControlsSkill(repository) {
   const skills = join(repository, ".agents/skills")
   const path = join(skills, "prototype-controls/SKILL.md")
@@ -862,6 +872,7 @@ for (const [source, extraSkills, activeContext] of [
     assert.equal(result.status, 0, result.stderr)
     assertContextBundle(consumer)
     assertBrowserSetup(consumer)
+    assertVercelSetup(consumer)
     assert.equal(readdirSync(join(consumer, ".agents/skills")).length, skillNames.length + extraSkills)
     assert.equal(existsSync(join(consumer, ".agents/context")), activeContext)
     const baseline = join(consumer, ".agents/skills/create-prototype-from-production/references/local-context")

@@ -40,9 +40,11 @@ You don't need to set up everything at once. Start with the guide that matches y
 
 **[Set up shared hosting and team feedback](docs/prototype-environment.md).** Check hosting needs early, build with your team's design guidance, and connect Hub when it is ready.
 
+**[Share prototypes on Vercel](docs/vercel.md).** Let Vercel build each prototype branch, host it and collect comments, with no server to run.
+
 **[Join your team's Replica environment](docs/getting-started.md).** Use its existing setup to create, publish, and review a prototype.
 
-If hosting is blocked, you can work locally and connect the same repository later.
+If hosting is blocked, you can work locally and connect the same repository later, or [share prototypes on Vercel](docs/vercel.md) instead of Hub.
 
 ### Have Claude help you get started
 
@@ -56,7 +58,7 @@ Read the Replica README at https://github.com/nshank/of-replica and its Claude C
 
 **Local prototyping** uses [Claude Code](https://code.claude.com/docs) (the Claude desktop app shows the canvas beside the chat) or the [GitHub Copilot app](https://github.com/features/ai/github-app), plus Git and Node.js with npm on macOS or Linux. Each walkthrough covers installation and the repository's requirements.
 
-**Hosted publishing and comments** also need a Linux server, a dedicated domain with wildcard DNS and HTTPS, network access, and GitHub permissions and approvals. The hosting guide starts with these checks.
+**Hosted publishing and comments with Hub** also need a Linux server, a dedicated domain with wildcard DNS and HTTPS, network access, and GitHub permissions and approvals. The hosting guide starts with these checks. **With Vercel**, you need a Vercel team connected to your prototype repository instead.
 
 ### Claude requirements
 

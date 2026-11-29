@@ -129,6 +129,23 @@ another click and preserve metadata. Wait for the Hub Build matching the pushed
 commit, not an older Build or Actions success; return its exact URL. Preserve
 entry-page checks; report unverified landing pages.
 
+### Publishing to Vercel
+
+Use this path when the user asks for Vercel, or when the repository has no Hub
+connection or `.github/workflows/replica.yml` and the user confirms the
+repository is connected to Vercel. Commit and push the current non-default task
+branch under the same rules as above; do not run `vercel` deploy commands,
+link projects or change Vercel settings unless the user asks. Keep
+`vercel.json` unchanged unless the build output or routing changes.
+
+After pushing, wait for the Vercel deployment of the pushed commit, not an
+older one. With authenticated `gh`, read
+`repos/{owner}/{repo}/deployments?sha={commit}` and that deployment's statuses
+until one reports `success` with an `environment_url`; report a failure or a
+missing deployment instead of guessing a URL. Return that URL with the
+`startPage` route from `.prototype` appended, and say that reviewers comment
+through the Vercel toolbar. The canvas's Hub actions do not apply to Vercel.
+
 ## Browser validation and Playwright fallback
 
 Do not discover browser canvas capabilities for source-only tasks or carry schemas between providers or sessions. Reuse a schema already discovered for the same provider in this session until that provider reloads or reconnects, a schema mismatch occurs, or the user requests a capability refresh. A timeout alone does not invalidate a schema.
