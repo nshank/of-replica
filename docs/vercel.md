@@ -38,7 +38,7 @@ Choose Vercel when you want feedback this week without arranging a server. You c
 Do this once for each prototype repository.
 
 1. In Vercel, choose **Add New → Project**.
-2. Import your prototype repository. If it is not listed, give Vercel's GitHub app access to it.
+2. Import your prototype repository. If it is not listed, give Vercel's GitHub app access to it. Don't import the Replica repository itself: if Vercel lists folders such as `starters/minimal` and `hub`, you picked Replica instead of your prototype.
 3. Leave **Framework Preset**, build command and output directory as Vercel shows them. The settings come from the repository's `vercel.json`.
 4. Choose **Deploy**.
 
@@ -128,6 +128,7 @@ It uploads your local files, builds them on Vercel and prints a preview link. It
 | Problem | Fix |
 | --- | --- |
 | The build fails with an `engine` or Node.js version error | Vercel takes the Node.js version from `engines.node` in `package.json`, and the starter asks for Node.js 24 or 26. If Vercel rejects that range, change it to `"24.x"` and redeploy. |
+| Vercel's import screen lists several folders, such as `starters/minimal`, `starters/coreai` and `hub` | You picked the Replica repository, which holds the starter templates and Hub. Close the screen and import your prototype repository instead. It shows as a single app at the repository root. |
 | Refreshing a page shows a 404 | Check that `vercel.json` is in the repository root and has the `rewrites` entry above. |
 | The page is blank and the browser console shows missing files | Leave **Output Directory** unset in Vercel so `vercel.json` decides it, and check that `npm run build` creates `dist/index.html` locally. |
 | Installing packages fails | Packages from a private registry need a token. Add it as an environment variable in **Settings → Environment Variables** and reference it from the repository's `.npmrc`. Never commit the token. |
