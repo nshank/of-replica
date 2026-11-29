@@ -1,0 +1,35 @@
+en:
+  repository_reviewers:
+    heading: Reviewers
+    added: "%{email} can now sign in with Google and review this repository's prototypes."
+    removed: "%{email} can no longer review this repository's prototypes."
+    invalid: That reviewer could not be saved. Check the address and try again.
+    disabled: Google sign-in is not configured for this Hub.
+    page:
+      heading: Reviewers
+      description: People on this list can sign in with their %{domain} Google account, without a GitHub account, to view this repository's prototypes and comment on them.
+      access: Reviewers can view prototypes, comment, reply, and react. They cannot publish, register prototypes, manage share links, or change settings. Removing someone takes effect on their next page load.
+      limits: Reviewers don't get inbox notifications and can't be @mentioned yet. Their comments are not used for Learnings.
+      disabled_heading: Google sign-in is off
+      disabled_description: A Hub operator turns it on by setting REPLICA_GOOGLE_CLIENT_ID, REPLICA_GOOGLE_CLIENT_SECRET, and REPLICA_GOOGLE_ALLOWED_DOMAIN. See docs/google-sign-in.md.
+      list: People
+      empty: No reviewers yet.
+      email_label: "Email address (%{domain})"
+      email_placeholder: "name@%{domain}"
+      add: Add reviewer
+      remove: Remove
+      remove_confirm: Remove this reviewer's access?
+      added_by: Added by
+      never_signed_in: Hasn't signed in yet
+      last_signed_in: Last signed in
+  activerecord:
+    errors:
+      models:
+        repository_reviewer:
+          attributes:
+            email:
+              outside_domain: "must be an address at %{domain}"
+              too_many: "list is full (%{count} reviewers)"
+              taken: "is already a reviewer"
+            repository:
+              local: "must be a GitHub repository"

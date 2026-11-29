@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_07_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
   create_table "analytics_deliveries", force: :cascade do |t|
     t.integer "attempts", default: 0, null: false
     t.datetime "created_at", null: false
@@ -520,6 +520,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_220000) do
     t.check_constraint "local_identity IS NULL OR local_path IS NOT NULL", name: "repositories_local_identity"
   end
 
+  create_table "repository_reviewers", force: :cascade do |t|
+    t.integer "repository_id", null: false
+    t.integer "added_by_id"
+    t.string "email", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["added_by_id"], name: "index_repository_reviewers_on_added_by_id"
+    t.index ["email"], name: "index_repository_reviewers_on_email"
+    t.index ["repository_id", "email"], name: "index_repository_reviewers_on_repository_id_and_email", unique: true
+    t.check_constraint "length(email) BETWEEN 3 AND 254 AND email = lower(email)", name: "repository_reviewers_email"
+  end
+
   create_table "review_comment_reactions", force: :cascade do |t|
     t.string "content", null: false
     t.datetime "created_at", null: false
@@ -682,9 +694,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_220000) do
     t.boolean "hub_admin", default: false, null: false
     t.boolean "welcome_hidden", default: false, null: false
     t.boolean "welcome_sign_in_pending", default: true, null: false
-    t.index "(github_id IS NULL)", name: "index_users_on_one_local_identity", unique: true, where: "github_id IS NULL"
+    t.string "google_sub"
+    t.string "email"
+    t.index "(github_id IS NULL AND google_sub IS NULL)", name: "index_users_on_one_local_identity", unique: true, where: "github_id IS NULL AND google_sub IS NULL"
     t.index ["github_id"], name: "index_users_on_github_id", unique: true
+    t.index ["google_sub"], name: "index_users_on_google_sub", unique: true
     t.check_constraint "github_id IS NULL OR github_id > 0", name: "users_positive_github_id"
+    t.check_constraint "github_id IS NULL OR google_sub IS NULL", name: "users_one_identity"
+    t.check_constraint "google_sub IS NULL OR (length(google_sub) BETWEEN 1 AND 255 AND email IS NOT NULL)", name: "users_google_identity"
     t.check_constraint "length(trim(login)) > 0", name: "users_login_present"
   end
 
@@ -803,6 +820,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_07_220000) do
   add_foreign_key "prototypes", "builds", column: ["current_build_id", "id"], primary_key: ["id", "prototype_id"], on_delete: :restrict
   add_foreign_key "prototypes", "repositories"
   add_foreign_key "prototypes", "users", column: "author_id"
+  add_foreign_key "repository_reviewers", "repositories", on_delete: :cascade
+  add_foreign_key "repository_reviewers", "users", column: "added_by_id", on_delete: :nullify
   add_foreign_key "review_comment_reactions", "review_comments", on_delete: :cascade
   add_foreign_key "review_comment_reactions", "users", on_delete: :restrict
   add_foreign_key "review_comments", "builds", column: ["build_id", "prototype_id"], primary_key: ["id", "prototype_id"], on_delete: :restrict

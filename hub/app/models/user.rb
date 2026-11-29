@@ -5,6 +5,8 @@
 #
 #  id                      :integer          not null, primary key
 #  avatar_url              :string
+#  email                   :string
+#  google_sub              :string
 #  hub_admin               :boolean          default(FALSE), not null
 #  last_authenticated_at   :datetime         not null
 #  login                   :string           not null
@@ -18,11 +20,14 @@
 # Indexes
 #
 #  index_users_on_github_id           (github_id) UNIQUE
-#  index_users_on_one_local_identity  ((github_id IS NULL)) UNIQUE WHERE github_id IS NULL
+#  index_users_on_google_sub          (google_sub) UNIQUE
+#  index_users_on_one_local_identity  ((github_id IS NULL AND google_sub IS NULL)) UNIQUE WHERE github_id IS NULL AND google_sub IS NULL
 #
 # Check Constraints
 #
+#  users_google_identity     (google_sub IS NULL OR (length(google_sub) BETWEEN 1 AND 255 AND email IS NOT NULL))
 #  users_login_present       (length(trim(login)) > 0)
+#  users_one_identity        (github_id IS NULL OR google_sub IS NULL)
 #  users_positive_github_id  (github_id IS NULL OR github_id > 0)
 #
 class User < ApplicationRecord
@@ -60,13 +65,35 @@ class User < ApplicationRecord
 
   validates :github_id, numericality: { only_integer: true, greater_than: 0 },
     uniqueness: true, allow_nil: true
+  validates :google_sub, uniqueness: true, length: { maximum: 255 }, allow_nil: true
+  validates :email, presence: true, if: :google?
+  validate :one_identity
   validate :local_identity_is_allowed
   validates :login, presence: true
   validate :github_id_is_unchanged, on: :update
+  validate :google_sub_is_unchanged, on: :update
 
-  # Distinguishes the one local developer from GitHub-backed identities.
+  # Distinguishes the one local developer from GitHub- and Google-backed identities.
   def local?
-    github_id.nil?
+    github_id.nil? && google_sub.nil?
+  end
+
+  # Reports whether GitHub OAuth proves this person's identity.
+  def github?
+    github_id.present?
+  end
+
+  # Reports whether this is a reviewer who signs in with Google instead of GitHub.
+  def google?
+    google_sub.present?
+  end
+
+  # Reports whether a saved browser or cable session may still identify this person. Local
+  # mode admits only its one developer; Google reviewers need Google sign-in to stay configured.
+  def session_allowed?
+    return local? if LocalDevelopment.enabled?
+
+    !local? && (!google? || GoogleSignIn.enabled?)
   end
 
   # Claims the first sign-in once across browser sessions without redirecting existing users.
@@ -145,7 +172,7 @@ class User < ApplicationRecord
     def local_developer!
       raise AdmissionDenied, "Local sign-in is disabled" if !LocalDevelopment.enabled?
 
-      user = find_or_initialize_by(github_id: nil)
+      user = find_or_initialize_by(github_id: nil, google_sub: nil)
       user.update! \
         login: "local",
         name: "Local developer",
@@ -171,6 +198,24 @@ class User < ApplicationRecord
       raise AdmissionDenied, "GitHub returned an incomplete user identity"
     end
 
+    # Admits a Google-verified reviewer whose address a repository administrator listed.
+    def admit_google!(sub:, email:, name: nil, avatar_url: nil)
+      normalized = GoogleSignIn.normalize_email(email)
+      if !GoogleSignIn.enabled? || !sub.is_a?(String) || sub.empty? || sub.length > 255 || normalized.nil?
+        raise AdmissionDenied, "Google returned an invalid user identity"
+      end
+      raise RepositoryAccessDenied, "No repository lists this reviewer" if !RepositoryReviewer.listed?(normalized)
+
+      user = find_or_initialize_by(google_sub: sub)
+      user.update! \
+        email: normalized,
+        login: user.login.presence || google_login_for(normalized),
+        name: name.is_a?(String) ? name.first(255).presence : nil,
+        avatar_url: avatar_url.is_a?(String) && avatar_url.start_with?("https://") ? avatar_url.first(2048) : nil,
+        last_authenticated_at: Time.current
+      user
+    end
+
     # Persists a profile already verified by GitHub OAuth, never its token.
     def save_github_identity!(profile)
       github_id = profile.fetch("id")
@@ -193,6 +238,22 @@ class User < ApplicationRecord
 
   private
 
+  class << self
+    private
+
+    # Picks a readable, unique login from the address. GitHub logins cannot contain "@" or ".".
+    def google_login_for(email)
+      base = email.split("@").first.first(200)
+      login = base
+      suffix = 1
+      while exists?(login:)
+        suffix += 1
+        login = "#{base}-#{suffix}"
+      end
+      login
+    end
+  end
+
   # Disconnects Copilot when this person connected it, since they no longer administer Hub.
   def end_copilot_connection!(actor:, context:)
     connection = CopilotConnection.find_by(user_id: id)
@@ -205,7 +266,17 @@ class User < ApplicationRecord
 
   # Prevents accidentally persisting a local-only account in production.
   def local_identity_is_allowed
-    errors.add(:github_id, "is required") if github_id.nil? && !LocalDevelopment.enabled?
+    errors.add(:github_id, "is required") if local? && !LocalDevelopment.enabled?
+  end
+
+  # A person signs in with exactly one provider.
+  def one_identity
+    errors.add(:google_sub, "cannot be combined with a GitHub identity") if github_id.present? && google_sub.present?
+  end
+
+  # Keeps the durable Google identity from changing with mutable profile data.
+  def google_sub_is_unchanged
+    errors.add(:google_sub, "cannot change") if will_save_change_to_google_sub?
   end
 
   # Keeps the durable GitHub identity from changing with mutable profile data.

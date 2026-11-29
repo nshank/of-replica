@@ -84,6 +84,12 @@ module ReplicaHub
     # A fine-grained personal access token whose only permission is Copilot requests. Hub passes it
     # only to replica-learning and never stores it. See docs/copilot.md.
     config.x.copilot_token = ENV["REPLICA_COPILOT_TOKEN"].presence
+    # Google Workspace sign-in for reviewers without GitHub accounts. See docs/google-sign-in.md.
+    config.x.google_sign_in = {
+      client_id: ENV["REPLICA_GOOGLE_CLIENT_ID"].presence,
+      client_secret: ENV["REPLICA_GOOGLE_CLIENT_SECRET"].presence,
+      allowed_domain: ENV["REPLICA_GOOGLE_ALLOWED_DOMAIN"].presence&.downcase
+    }
   end
 
   require_relative "../lib/hub_tracing"

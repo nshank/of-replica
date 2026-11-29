@@ -178,6 +178,27 @@ describe("HomeIndexPage()", () => {
     expect(form?.querySelector('input[name="authenticity_token"]')).toHaveValue("token")
   })
 
+  it("offers reviewer Google sign-in through the same form only when configured", () => {
+    renderHome({
+      ...PAGE_DATA,
+      googleSignInLabel: "Reviewer? Sign in with Google",
+      googleSignInPath: "/auth/google",
+    })
+
+    const google = screen.getByRole("button", { name: "Reviewer? Sign in with Google" })
+    expect(google).toHaveAttribute("type", "submit")
+    expect(google).toHaveAttribute("formaction", "/auth/google")
+    expect(google.closest("form")).toBe(
+      screen.getByRole("button", { name: "Sign in with GitHub" }).closest("form"),
+    )
+  })
+
+  it("hides Google sign-in when the deployment has not configured it", () => {
+    renderHome()
+
+    expect(screen.queryByRole("button", { name: /Sign in with Google/ })).not.toBeInTheDocument()
+  })
+
   it("shows the canvas verification result without submitting another action", () => {
     const notice =
       "GitHub authorization succeeded for this connection only. Return to the action and submit it again within five minutes."

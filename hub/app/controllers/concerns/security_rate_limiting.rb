@@ -9,6 +9,7 @@ module SecurityRateLimiting
     oauth_callback: [ 60, 5.minutes ],
     comments: [ 60, 1.minute ],
     analytics_destinations: [ 5, 1.minute ],
+    repository_reviewers: [ 30, 1.minute ],
     workflow_installation: [ 5, 10.minutes ],
     hub_admin: [ 10, 1.minute ],
     webhooks: [ 600, 1.minute ],

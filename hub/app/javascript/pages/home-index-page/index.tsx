@@ -130,6 +130,11 @@ export function HomeIndexPage({
                 <Button type="submit" variant="primary" leadingVisual={<SignInIcon />}>
                   {data.signInLabel}
                 </Button>
+                {data.googleSignInPath && data.googleSignInLabel ? (
+                  <Button type="submit" variant="secondary" formAction={data.googleSignInPath}>
+                    {data.googleSignInLabel}
+                  </Button>
+                ) : null}
               </Hero.ButtonGroup>
             </Hero>
           </form>

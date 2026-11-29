@@ -117,6 +117,8 @@ class Notification < ApplicationRecord
   def self.record_reaction!(reaction)
     comment = reaction.review_comment
     return if comment.prototype.repository.local? || comment.user.github_id == reaction.user.github_id
+    # Google-signed-in reviewers have no GitHub identity and no inbox yet.
+    return if comment.user.github_id.nil?
 
     recipient = identity_for(comment.user)
     record! comment:, actor: reaction.user, recipient:, kind: "comment_reaction", source_key: "reaction/#{reaction.id}"
@@ -160,7 +162,9 @@ class Notification < ApplicationRecord
   # Authors remain participants; mention-only recipients need a remaining live mention.
   def self.participants(root, actor:)
     comments = ReviewComment.where(id: root.id).or(ReviewComment.where(root_id: root.id))
-    authors = User.where(id: comments.select(:user_id)).where.not(github_id: actor.github_id)
+    # Google-signed-in reviewers have no GitHub identity and no inbox yet.
+    authors = User.where(id: comments.select(:user_id)).where.not(github_id: nil)
+    authors = authors.where.not(github_id: actor.github_id) if actor.github_id
     identities = authors.map { identity_for(_1) }
     mentioned = GithubIdentity.joins(:comment_mentions)
       .where(comment_mentions: { review_comment_id: comments.not_deleted.select(:id) })

@@ -10,6 +10,7 @@ import {
   LinkIcon,
   MarkGithubIcon,
   PeopleIcon,
+  PersonAddIcon,
   PlusIcon,
   RepoIcon,
   ShieldCheckIcon,
@@ -75,6 +76,12 @@ export function WorkspaceSidebar({
           path: repository.learningsPath,
           section: "learnings",
           icon: LightBulbIcon,
+        },
+        {
+          label: repository.reviewersLabel,
+          path: repository.reviewersPath,
+          section: "reviewers",
+          icon: PersonAddIcon,
         },
       ]
     : [{ label: data.repositoriesLabel, path: data.repositoriesPath, icon: RepoIcon }]

@@ -72,8 +72,11 @@ class Learning::Collection
     }
   end
 
+  # Learnings identifies people by their GitHub or local account. Comments from Google-signed-in
+  # reviewers have neither, so they stay out of Learnings until it can name those reviewers.
   def threads
     existing = ReviewComment.where(created_at: ..@captured_at)
+      .where.not(user_id: User.where.not(google_sub: nil).select(:id))
     roots = existing.where(prototype: @repository.reviewable_prototypes, root_id: nil).where.not(build_id: nil)
       .includes(:user, :build, :prototype, :resolved_by).order(:created_at, :id).to_a
     replies = existing.where(root_id: roots.map(&:id)).includes(:user, :prototype)
@@ -105,7 +108,7 @@ class Learning::Collection
       buildNumber: comment.build.number,
       anchor: comment.anchor,
       resolvedAt: comment.resolved_at&.utc&.iso8601(6),
-      resolvedBy: comment.resolved_by && author(comment.resolved_by)
+      resolvedBy: comment.resolved_by && !comment.resolved_by.google? ? author(comment.resolved_by) : nil
   end
 
   # Pins the authenticated account, keeping its mutable login only as display metadata.

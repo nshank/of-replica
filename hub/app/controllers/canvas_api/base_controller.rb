@@ -26,6 +26,8 @@ class CanvasApi::BaseController < ActionController::API
   def authorize_repository
     return if performed?
 
+    return head :forbidden if Current.user.google?
+
     @repository = Current.canvas_grant.repository
     if params[:repository_github_id].present? &&
         params[:repository_github_id].to_s != @repository.route_id.to_s

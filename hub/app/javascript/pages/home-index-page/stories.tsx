@@ -50,6 +50,16 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
+export const WithReviewerGoogleSignIn: Story = {
+  args: {
+    data: {
+      ...data,
+      googleSignInLabel: "Reviewer? Sign in with Google",
+      googleSignInPath: "/auth/google",
+    },
+  },
+}
+
 export const AccessAlert: Story = {
   args: {
     data: {

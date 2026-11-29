@@ -12,5 +12,6 @@ en:
       local_sign_in: Open local Hub
       footer_note: "\u00A9 %{year} GitHub, Inc."
       sign_in: Sign in with GitHub
+      google_sign_in: Reviewer? Sign in with Google
       pause_animation: Pause animation
       resume_animation: Resume animation

@@ -92,6 +92,10 @@ Everything else follows the starter's guides:
 
 Claude can use every canvas action as a tool, with the same names the Copilot docs use: `connect_prototype`, `validate_controls`, `get_controls_status`, `reload_preview`, `inspect_live`, `click_prototype`, `refresh_status`, `report_publish_result`, `update_metadata`, `improvement_batch`, `improvement_results`, and the Hub comment tools such as `list_repository_comment_summaries` and `reply_to_comment`. Each takes `instanceId` (optional when one canvas is open) and `input`.
 
+## Reviewers without GitHub accounts
+
+Creators need GitHub accounts, because prototypes are GitHub branches. People who only view and comment can sign in to Hub with their Google Workspace account instead. A Hub operator turns this on, and each repository's administrators list the reviewers' addresses on a **Reviewers** page. See [Google sign-in for reviewers](../hub/docs/google-sign-in.md).
+
 ## Team learnings
 
 If your repository is connected to a Hub that has accepted [learnings](../hub/docs/learnings.md), the plugin's prompt hook adds them to each message you send, the same way the Copilot extension did. It never sends your prompt to Hub, waits at most three seconds, and never blocks a message.

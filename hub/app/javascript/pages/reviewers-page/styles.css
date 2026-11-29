@@ -1,0 +1,76 @@
+.reviewers-page {
+  min-height: 100%;
+}
+
+.reviewers-page__header {
+  display: flex;
+  align-items: center;
+}
+
+.reviewers-page__content {
+  display: grid;
+  gap: var(--base-size-24);
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: var(--base-size-24);
+}
+
+.reviewers-page__description,
+.reviewers-page__note,
+.reviewers-page__meta {
+  margin: 0;
+}
+
+.reviewers-page__description,
+.reviewers-page__meta {
+  color: var(--hub-fg-muted);
+}
+
+.reviewers-page__disabled,
+.reviewers-page__add {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--hub-border-default);
+  border-radius: 0.75rem;
+  background: var(--hub-canvas-default);
+}
+
+.reviewers-page__add {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.reviewers-page__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--hub-border-default);
+  border-radius: 0.75rem;
+}
+
+.reviewers-page__item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.reviewers-page__item + .reviewers-page__item {
+  border-top: 1px solid var(--hub-border-default);
+}
+
+.reviewers-page__person {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .reviewers-page__add {
+    grid-template-columns: 1fr;
+  }
+}

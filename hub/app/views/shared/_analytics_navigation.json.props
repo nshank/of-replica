@@ -3,6 +3,11 @@ json.analyticsPath \
   (@repository.authorization.sufficient?(@repository_permission, minimum: :admin) ?
     repository_analytics_path(@repository.route_id) : nil)
 json.partial! partial: "shared/notification_navigation"
+json.reviewersLabel t("repository_reviewers.heading")
+json.reviewersPath \
+  (GoogleSignIn.enabled? && !@repository.local? &&
+    @repository.authorization.sufficient?(@repository_permission, minimum: :admin) ?
+    repository_reviewers_path(@repository.route_id) : nil)
 json.learningsLabel t("learnings.heading")
 json.learningsPath \
   (@repository.authorization.sufficient?(@repository_permission, minimum: :admin) &&
