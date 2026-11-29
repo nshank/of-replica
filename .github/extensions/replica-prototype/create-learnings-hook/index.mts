@@ -6,8 +6,12 @@ import { readCanvasRepository } from "../read-canvas-repository/index.mjs"
 import { readHubObject } from "../read-hub-object/index.mjs"
 import type { HubClientOptions, RecalledLearnings } from "../create-hub-client/index.mjs"
 
-export type LearningsHookOptions = HubClientOptions & { timeoutMs?: number }
-type SessionRecall = { started: number; used: number; given: string | undefined }
+export type SessionRecall = { started: number; used: number; given: string | undefined }
+export type LearningsHookOptions = HubClientOptions & {
+  timeoutMs?: number
+  /** What the hook remembers per session, for hosts that run it in a new process per prompt. */
+  sessions?: Map<unknown, SessionRecall>
+}
 
 const TIMEOUT_MS = 3_000
 // How many sessions the hook remembers learnings for; it forgets the least recent first.
@@ -117,7 +121,7 @@ export function createLearningsHook(options: LearningsHookOptions = {}) {
   const timeoutMs = options.timeoutMs ?? TIMEOUT_MS
   // For each session: how many recalls it started, the newest one whose answer the hook used, and
   // the learnings the hook last added, as sorted "id digest" lines.
-  const sessions = new Map<unknown, SessionRecall>()
+  const sessions = options.sessions ?? new Map<unknown, SessionRecall>()
 
   async function recall(input: unknown) {
     const repositoryPath = readHubObject(input)?.workingDirectory

@@ -1,0 +1,24 @@
+{
+  "name": "replica-prototype",
+  "displayName": "Replica prototype",
+  "description": "Preview a running prototype beside Claude Code, publish it to Replica Hub, and work with Hub review comments.",
+  "version": "1.11.1",
+  "author": {
+    "name": "GitHub Design (original); Claude Code port"
+  },
+  "repository": "https://github.com/nshank/of-replica",
+  "license": "MIT",
+  "keywords": ["replica", "prototype", "canvas", "publishing"],
+  "mcpServers": {
+    "replica": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/claude-server.mjs"]
+    }
+  },
+  "channels": [
+    {
+      "server": "replica",
+      "displayName": "Replica canvas"
+    }
+  ]
+}

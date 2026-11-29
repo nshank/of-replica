@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url"
 
 const documentation = new Set([
   "AGENTS.md",
+  "CLAUDE.md",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
   "LICENSE",
@@ -50,6 +51,7 @@ export function selectCiSuites(paths) {
       path.startsWith("hub/") ||
       path.startsWith(".github/extensions/replica-prototype/") ||
       path.startsWith(".github/plugin/") ||
+      path.startsWith(".claude-plugin/") ||
       path.startsWith("packages/learning/") ||
       path.startsWith("starters/")
     ) {

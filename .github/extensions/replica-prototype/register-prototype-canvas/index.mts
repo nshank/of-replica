@@ -43,6 +43,8 @@ type RegistrationOptions = {
   id?: string
   displayName?: string
   hubOptions?: HubConnectionOptions
+  /** Stop started servers on exit and signals even when a host SDK is supplied. */
+  manageProcess?: boolean
 }
 
 function retainRepositoryState(next: CanvasContext, previous?: CanvasContext): CanvasContext {
@@ -1193,7 +1195,7 @@ export async function registerPrototypeCanvas(
     ],
   })
 
-  if (!sdk) {
+  if (!sdk || canvasOptions.manageProcess) {
     process.once("exit", () => devServers.terminate())
     for (const signal of ["SIGTERM", "SIGINT"]) {
       process.once(signal, () => {

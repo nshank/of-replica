@@ -1070,7 +1070,7 @@ export async function registerPrototypeCanvas(
       }),
     ],
   })
-  if (!sdk) {
+  if (!sdk || canvasOptions.manageProcess) {
     process.once("exit", () => devServers.terminate())
     for (const signal of ["SIGTERM", "SIGINT"]) {
       process.once(signal, () => {
