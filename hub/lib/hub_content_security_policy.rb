@@ -25,7 +25,7 @@ module HubContentSecurityPolicy
         :self,
         -> { Rails.configuration.x.github_url.delete_suffix("/") },
         # Reviewer sign-in posts to Hub, which redirects to Google's consent page.
-        -> { Rails.configuration.x.google_sign_in&.dig(:client_id) ? "https://accounts.google.com" : "'self'" }
+        -> { Rails.configuration.x.google_sign_in&.dig(:client_id) ? "https://accounts.google.com" : [] }
       policy.worker_src :none
 
       if development

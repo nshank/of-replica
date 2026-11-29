@@ -29,6 +29,16 @@ class HubContentSecurityPolicyTest < ActiveSupport::TestCase
       header
   end
 
+  test "permits Google's consent page as a form target only when Google sign-in is configured" do
+    previous = Rails.configuration.x.google_sign_in
+    Rails.configuration.x.google_sign_in = { client_id: "id", client_secret: "secret", allowed_domain: "example.org" }
+    header = HubContentSecurityPolicy.build(development: false).build(Object.new)
+
+    assert_includes header, "form-action 'self' https://github.enterprise.test https://accounts.google.com;"
+  ensure
+    Rails.configuration.x.google_sign_in = previous
+  end
+
   test "permits only YouTube's privacy-enhanced host for an embedded welcome video" do
     Rails.configuration.x.welcome_video_url = "https://www.youtube.com/watch?v=J2Z28CwIfsA"
     header = HubContentSecurityPolicy.build(development: false).build(Object.new)
