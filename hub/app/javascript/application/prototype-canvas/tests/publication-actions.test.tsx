@@ -65,15 +65,15 @@ describe("App()", () => {
       await Promise.resolve()
     })
     await waitFor(() =>
-      expect(within(sidebar).getByRole("button", { name: "Waiting for Copilot" })).toHaveAttribute(
+      expect(within(sidebar).getByRole("button", { name: "Waiting for Claude" })).toHaveAttribute(
         "aria-busy",
         "true",
       ),
     )
-    expect(within(sidebar).getByRole("button", { name: "Waiting for Copilot" })).toBeDisabled()
+    expect(within(sidebar).getByRole("button", { name: "Waiting for Claude" })).toBeDisabled()
     expect(
       within(sidebar).getByText(
-        "Copilot received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
+        "Claude received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
       ),
     ).toBeInTheDocument()
     expect(
@@ -199,7 +199,7 @@ describe("App()", () => {
       <App config={{ name: "First", prototypeUrl: "http://localhost:4321/", token: "local" }} />,
     )
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Waiting for Copilot" })).toBeDisabled(),
+      expect(screen.getByRole("button", { name: "Waiting for Claude" })).toBeDisabled(),
     )
     const hubButton = screen.getByRole("button", { name: "Edit details" })
     fireEvent.click(hubButton)

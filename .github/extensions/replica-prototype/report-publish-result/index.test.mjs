@@ -62,7 +62,7 @@ describe("reportPublishResult()", () => {
       assert.equal(publishRequest.outcome, "blocked")
       assert.equal(
         publishRequest.error,
-        "Copilot stopped before pushing because publishing was blocked. The rebased branch cannot fast-forward origin.",
+        "Claude stopped before pushing because publishing was blocked. The rebased branch cannot fast-forward origin.",
       )
 
       await requestPublish(context, session, { instanceId: "canvas-1", mode: "commit-changes" })
@@ -267,7 +267,7 @@ describe("reportPublishResult()", () => {
       await report(context, target, { outcome: "failed", reason: " Network\nerror\u2028here " })
       assert.equal(
         (await readState(context)).publishRequest.error,
-        "Copilot could not publish this checkout. Network error here",
+        "Claude could not publish this checkout. Network error here",
       )
     })
   })

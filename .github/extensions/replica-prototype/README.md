@@ -1,5 +1,7 @@
 # Replica prototype canvas
 
+> **Claude Code:** this plugin also runs in Claude Code. Install it with `claude plugin marketplace add nshank/of-replica` and `claude plugin install replica-prototype@replica`, then ask Claude to open the Replica canvas. Claude Code has no built-in canvas panel, so the plugin serves each canvas action as a tool on its `replica` MCP server and the canvas opens in the Claude desktop app's Browser pane or a browser. See [Use Replica with Claude Code](../../../docs/claude-code.md). The rest of this README describes the Copilot app.
+
 The Replica prototype canvas puts a local prototype in the Copilot app alongside repository status and a Publish control. Open it from **+ → Canvas**. Without a running server, the canvas keeps its toolbar and shows Hub's creation form with optional details and template selection. An existing repository connection is reused without another approval. Submitting sends the brief to the current conversation. The outlined section below the form checks this checkout for running servers automatically. It offers **Connect** for each server it finds, or **Start dev server** when none are running. Opening a canvas never executes a repository script; starting requires your click and does not send a chat request. See [the creation and connection states](../../../hub/docs/prototype-canvas.md#before-a-prototype-is-running).
 
 ## Local prototype controls

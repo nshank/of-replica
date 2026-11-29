@@ -30,11 +30,11 @@ export const copy = {
   controlsMissingRuntime: "No supported options runtime found.",
   controlsLocalMissingRuntime: "Local options couldn't connect.",
   controlsLocalConnectionFailed:
-    "The preview has not responded to options. Retry the connection or ask Copilot to diagnose the cause.",
+    "The preview has not responded to options. Retry the connection or ask Claude to diagnose the cause.",
   controlsLocalStorageFailed:
     "Options could not be saved in the prototype URL. Changes remain in memory.",
-  controlsDiagnose: "Diagnose with Copilot",
-  controlsFix: "Fix with Copilot",
+  controlsDiagnose: "Diagnose with Claude",
+  controlsFix: "Fix with Claude",
   controlsDiagnostics: "Technical details",
   controlsUnavailable: (label: string) => `${label} is unavailable`,
   controlsNotApplied: (label: string) => `${label} could not be applied`,
@@ -67,13 +67,13 @@ export const copy = {
   commentingUnavailable: "Commenting needs attention",
   commentingDescription: "The canvas could not connect to the preview's commenting bridge.",
   closeCommentingDialog: "Close commenting dialog",
-  commentingFix: "Fix with Copilot",
+  commentingFix: "Fix with Claude",
   commentingFixRequested: "Requested in chat",
   commentingDismiss: "Dismiss",
   commentingMissing:
     "The preview has not responded through its local proxy. Check that the selected server is running, then reopen the canvas. Script or framing policies, certificate errors, and origin-dependent apps can prevent connection. A Vite plugin or server restart is not required to connect.",
   commentingIncompatible:
-    "The preview responded with an incompatible commenting protocol. Update the installed Replica extension and reopen the canvas, or use Fix with Copilot to check the preview connection.",
+    "The preview responded with an incompatible commenting protocol. Update the installed Replica extension and reopen the canvas, or use Fix with Claude to check the preview connection.",
   connectToHub: "Connect to the Hub",
   closeConnectionDialog: "Close connection dialog",
   connectionDescription:

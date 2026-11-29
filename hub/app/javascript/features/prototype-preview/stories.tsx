@@ -63,7 +63,7 @@ export const MissingControlsRuntime: Story = {
       { timeout: 10_000 },
     )
     await expect(
-      canvas.queryByRole("button", { name: "Diagnose with Copilot" }),
+      canvas.queryByRole("button", { name: "Diagnose with Claude" }),
     ).not.toBeInTheDocument()
   },
 }

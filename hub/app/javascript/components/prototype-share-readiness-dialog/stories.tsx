@@ -58,7 +58,7 @@ export const Ready: Story = {
     readiness: { kind: "ready", title: readinessCopy.ready, detail: readinessCopy.readyDetail },
   },
 }
-export const WaitingForCopilot: Story = { args: { readiness: example("Waiting for Copilot") } }
+export const WaitingForCopilot: Story = { args: { readiness: example("Waiting for Claude") } }
 export const Queued: Story = { args: { readiness: example("Build queued") } }
 export const Building: Story = { args: { readiness: example("Building") } }
 export const AwaitingBuild: Story = { args: { readiness: example("Awaiting build") } }

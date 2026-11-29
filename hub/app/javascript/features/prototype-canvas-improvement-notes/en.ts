@@ -15,7 +15,7 @@ export const copy = {
   regionSmall: "Choose a larger region, at least 8 preview pixels wide and high.",
   add: "Add note",
   label: "What should change?",
-  placeholder: "Describe what you want Copilot to change...",
+  placeholder: "Describe what you want Claude to change...",
   save: "Save",
   fixNow: "Fix now",
   createdNoteUnavailable:

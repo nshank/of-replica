@@ -95,7 +95,7 @@ export const Requested: Story = {
       ...meta.args.state,
       publishStatus: {
         state: "requested",
-        detail: "Copilot has the request and will continue in chat.",
+        detail: "Claude has the request and will continue in chat.",
       },
     },
   },

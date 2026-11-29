@@ -1,9 +1,9 @@
 import {
   CheckCircleIcon,
-  CopilotIcon,
   CrosshairsIcon,
   KebabHorizontalIcon,
   ReplyIcon,
+  SparkleFillIcon,
   SparkleIcon,
   SyncIcon,
   TrashIcon,
@@ -45,10 +45,10 @@ import "@features/review-comment-markers/styles.css"
 import "./styles.css"
 
 const fallbackAvatar = `data:image/svg+xml,${encodeURIComponent(avatarPlaceholder)}`
-const copilotAvatar = `data:image/svg+xml,${encodeURIComponent(
+const agentAvatar = `data:image/svg+xml,${encodeURIComponent(
   renderToStaticMarkup(
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-      <CopilotIcon size={16} fill="white" />
+      <SparkleFillIcon size={16} fill="white" />
     </svg>,
   ),
 )}`
@@ -587,7 +587,7 @@ export function ImprovementThreads({
                           visual={
                             entry.role === "copilot" ? (
                               <HubUserAvatar
-                                src={copilotAvatar}
+                                src={agentAvatar}
                                 size={28}
                                 className="thread-sample__copilot-avatar"
                               />

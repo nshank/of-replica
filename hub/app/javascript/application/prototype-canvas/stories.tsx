@@ -526,7 +526,7 @@ export const Building: Story = { args: { scenario: "Building" } }
 export const Disconnected: Story = { args: { scenario: "Disconnected" } }
 export const CheckingRemoteBranch: Story = { args: { scenario: "Checking remote branch" } }
 export const WaitingForCopilot: Story = {
-  args: { scenario: "Waiting for Copilot" },
+  args: { scenario: "Waiting for Claude" },
   render: (args) => (
     <PublicationDemo
       {...args}

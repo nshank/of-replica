@@ -16,12 +16,12 @@ export async function createCanvasContext({
 }) {
   if (!sessionWorkspacePath) {
     throw new Error(
-      "This Copilot session has no workspace path, so Replica prototype state cannot be stored.",
+      "This agent session has no workspace path, so Replica prototype state cannot be stored.",
     )
   }
   if (!repositoryPath) {
     throw new Error(
-      "This Copilot session has no working directory, so repository status cannot be read.",
+      "This agent session has no working directory, so repository status cannot be read.",
     )
   }
   const normalizedUrl = prototypeUrl == null ? null : normalizePrototypeUrl(prototypeUrl)

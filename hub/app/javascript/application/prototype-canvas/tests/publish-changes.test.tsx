@@ -525,7 +525,7 @@ it("lists the detected changes and leaves local agent skills out of the commit",
   ).toEqual(["src/App.tsx", "2 more"])
   expect(
     within(dialog).getByText(
-      "1 local agent skill file stays uncommitted. Copilot commits only changes related to this prototype task and asks if it cannot tell which changes belong.",
+      "1 local agent skill file stays uncommitted. Claude commits only changes related to this prototype task and asks if it cannot tell which changes belong.",
     ),
   ).toBeVisible()
   view.unmount()

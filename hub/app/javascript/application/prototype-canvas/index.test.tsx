@@ -180,7 +180,7 @@ describe("App()", () => {
     expect(screen.getByText("Local options couldn't connect.")).toBeVisible()
     expect(
       screen.getByText(
-        "The preview has not responded to options. Retry the connection or ask Copilot to diagnose the cause.",
+        "The preview has not responded to options. Retry the connection or ask Claude to diagnose the cause.",
       ),
     ).toBeVisible()
     const input = screen.getByRole("textbox", { name: "Prototype address" })
@@ -212,7 +212,7 @@ describe("App()", () => {
     })
     expect(screen.getByText("Action failed with PRIVATE_ACTION_CONTROL_VALUE.")).toBeVisible()
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+      fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
       await Promise.resolve()
     })
     const dispatches = fetch.mock.calls.filter(([path]) => path === "/api/controls/diagnose")
