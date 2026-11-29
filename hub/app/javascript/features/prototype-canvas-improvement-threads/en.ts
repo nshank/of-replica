@@ -6,7 +6,7 @@ export const copy = {
   close: "Close Notes",
   open: "Open Notes",
   back: "Close note",
-  copilot: "Copilot",
+  copilot: "Claude",
   markResolved: "Mark as resolved",
   resolveAll: "Mark all as resolved",
   fixSelected: "Fix selected",

@@ -277,7 +277,7 @@ describe("resolvePublication()", () => {
       example.hub,
     )
     expect(pending.detail).toBe(
-      "Copilot received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
+      "Claude received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
     )
 
     const unpushed = publicationExamples["Unpushed changes"]!
@@ -373,8 +373,8 @@ describe("resolvePublication()", () => {
       kind: "requested",
       action: "none",
       detail:
-        "Copilot received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
-      label: "Waiting for Copilot",
+        "Claude received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
+      label: "Waiting for Claude",
     })
     state.publishRequest.requestedAt = new Date(Date.now() - 11 * 60_000).toISOString()
     expect(resolvePublication(state, example.hub)).toMatchObject({
@@ -397,7 +397,7 @@ describe("resolvePublication()", () => {
       const publication = resolvePublication(state, example.hub)
       expect(publication.kind).toBe(resolvePublication(example.state, example.hub).kind)
       expect(publication.detail).not.toBe(
-        "Copilot received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
+        "Claude received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
       )
     },
   )
@@ -415,7 +415,7 @@ describe("resolvePublication()", () => {
         },
         example.hub,
       ),
-    ).toMatchObject({ kind: "requested", action: "none", label: "Waiting for Copilot" })
+    ).toMatchObject({ kind: "requested", action: "none", label: "Waiting for Claude" })
   })
   it.each(["requested", "failed"] as const)(
     "shows publication instead of a stale %s push request",

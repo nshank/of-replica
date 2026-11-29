@@ -94,7 +94,7 @@ async function sendPublish(
       )
     return {
       publishRequest: state.publishRequest,
-      message: "Publish already requested. Copilot is checking the push and Hub Build.",
+      message: "Publish already requested. Claude is checking the push and Hub Build.",
       stateId: context.stateId,
     }
   }
@@ -155,7 +155,7 @@ async function sendPublish(
     return {
       publishRequest: current.publishRequest,
       message:
-        "Publish requested. Copilot will push this branch, register it, and return the Hub Build URL.",
+        "Publish requested. Claude will push this branch, register it, and return the Hub Build URL.",
       stateId: context.stateId,
     }
   } catch (error) {
@@ -169,7 +169,7 @@ async function sendPublish(
     await writeState(context, current)
     if (readHubObject(error)?.statusCode === 409) throw error
     throw new Error(
-      `Copilot could not receive the publish request: ${current.publishRequest.error}`,
+      `Claude could not receive the publish request: ${current.publishRequest.error}`,
       { cause: error },
     )
   }
@@ -220,10 +220,10 @@ function validateHubRegistration(value: unknown) {
 function hasPublishSkill(value: unknown) {
   if (value == null) return false
   const skills = readHubObject(value)?.skills
-  if (!Array.isArray(skills)) throw new Error("Copilot returned an invalid skill catalog.")
+  if (!Array.isArray(skills)) throw new Error("Claude returned an invalid skill catalog.")
   return skills.some((value: unknown) => {
     const skill = readHubObject(value)
-    if (!skill) throw new Error("Copilot returned an invalid skill catalog.")
+    if (!skill) throw new Error("Claude returned an invalid skill catalog.")
     return (skill.commandName ?? skill.name) === "replica-publish-prototype" && skill.enabled
   })
 }

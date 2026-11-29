@@ -66,7 +66,7 @@ describe("Canvas state stories", () => {
       userEvent: userEvent.setup(),
     })
     expect(screen.getByText("Could not reach Copilot. Try again.")).toBeVisible()
-    expect(screen.getByRole("button", { name: "Diagnose with Copilot" })).toBeEnabled()
+    expect(screen.getByRole("button", { name: "Diagnose with Claude" })).toBeEnabled()
   })
 
   it("acknowledges a requested diagnosis without sending it again", async () => {

@@ -796,7 +796,7 @@ describe("requestPublish()", () => {
             throw new Error("Offline")
           },
         }),
-        /Copilot could not receive the publish request: Offline/,
+        /Claude could not receive the publish request: Offline/,
       )
       const state = await getPrototypeState(context)
       assert.equal(state.publishStatus.state, "failed")

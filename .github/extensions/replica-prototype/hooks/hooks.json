@@ -1,0 +1,16 @@
+{
+  "description": "Delivers Replica canvas requests and approved team learnings with each prompt.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/user-prompt-submit.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

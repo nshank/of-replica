@@ -223,20 +223,20 @@ export const Resetting: Story = { args: { resetting: true } }
 export const DiagnosisPending: Story = {
   args: { failure: true, diagnosis: "pending" },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Diagnose with Copilot" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Diagnose with Claude" }))
   },
 }
 export const DiagnosisRequested: Story = {
   args: { failure: true },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Diagnose with Copilot" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Diagnose with Claude" }))
     await canvas.findByRole("button", { name: "Requested in chat" })
   },
 }
 export const DiagnosisFailed: Story = {
   args: { failure: true, diagnosis: "failed" },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Diagnose with Copilot" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Diagnose with Claude" }))
     await canvas.findByText("Could not reach Copilot. Try again.")
   },
 }

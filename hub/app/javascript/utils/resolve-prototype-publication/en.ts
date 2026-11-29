@@ -6,7 +6,7 @@ export const publicationCopy = {
   retry: "Retry status",
   retryPublish: "Retry publish",
   requested: "Requested",
-  awaitingCopilot: "Waiting for Copilot",
+  awaitingCopilot: "Waiting for Claude",
   publishBranch: "Publish",
   cannotPublish: "Cannot publish",
   publishChanges: "Publish changes",
@@ -27,7 +27,7 @@ export const publicationCopy = {
   unknown: (error?: string) =>
     `Remote branch status is unknown. ${error || "Check GitHub access and retry."}`,
   pending:
-    "Copilot received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
+    "Claude received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
   checkingHub: "Checking the Hub connection.",
   disconnected: "Connect to the hub before publishing this prototype.",
   hubUnavailable: "Hub verification is unavailable. Restore access and retry.",
@@ -35,7 +35,7 @@ export const publicationCopy = {
   staleHub: "The Hub status belongs to a different checkout. Refresh to continue.",
   workflowMissing:
     "This checkout has no .github/workflows/replica.yml. Set up the repository's Replica build workflow before publishing.",
-  dispatchFailed: "Copilot could not receive the publish request.",
+  dispatchFailed: "Claude could not receive the publish request.",
   absent: "This branch won't appear in the hub until you publish.",
   needsPush:
     "The remote branch points to a different commit. Publish pushes this branch without force.",

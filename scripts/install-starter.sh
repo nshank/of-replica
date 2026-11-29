@@ -29,7 +29,7 @@ trap 'rm -r -- "$temporary"' EXIT
 
 archive="$temporary/replica.tar.gz"
 if ! curl -q -fLSs --output "$archive" \
-    'https://github.com/github/replica/archive/refs/heads/main.tar.gz'; then
+    'https://github.com/nshank/of-replica/archive/refs/heads/main.tar.gz'; then
   printf 'Could not download the Replica source archive. Check your network connection and access to GitHub, then try again.\n' >&2
   exit 1
 fi
@@ -39,7 +39,7 @@ if ! tar -tzf "$archive" > "$temporary/members" ||
   exit 1
 fi
 
-archive_root="replica-main"
+archive_root="of-replica-main"
 has_script=0
 has_helper=0
 has_catalog=0

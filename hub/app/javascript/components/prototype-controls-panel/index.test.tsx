@@ -184,7 +184,7 @@ describe("ControlsPanel()", () => {
     const view = render(<Example state={{ ...failed, loading: true }} onDiagnose={onDiagnose} />)
     expect(screen.getByText("Connecting options...")).toBeVisible()
     expect(screen.queryByText(technical)).not.toBeInTheDocument()
-    expect(screen.queryByRole("button", { name: "Fix with Copilot" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Fix with Claude" })).not.toBeInTheDocument()
     expect(onDiagnose).not.toHaveBeenCalled()
 
     view.rerender(<Example state={failed} onDiagnose={onDiagnose} />)
@@ -199,9 +199,9 @@ describe("ControlsPanel()", () => {
     expect(disclosure).toBeInTheDocument()
     fireEvent.click(disclosure)
     expect(screen.getByText(`Show search: ${technical}`)).toBeVisible()
-    expect(screen.getAllByRole("button", { name: "Fix with Copilot" })).toHaveLength(1)
+    expect(screen.getAllByRole("button", { name: "Fix with Claude" })).toHaveLength(1)
     expect(onDiagnose).not.toHaveBeenCalled()
-    fireEvent.click(screen.getByRole("button", { name: "Fix with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Fix with Claude" }))
     await screen.findByRole("button", { name: "Requested in chat" })
     expect(onDiagnose).toHaveBeenCalledOnce()
     expect(connection.command).not.toHaveBeenCalled()
@@ -281,7 +281,7 @@ describe("ControlsPanel()", () => {
     async (failure) => {
       const onDiagnose = vi.fn(() => Promise.resolve({ requested: true }))
       render(<Example state={{ ...ready, ...failure }} onDiagnose={onDiagnose} />)
-      fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+      fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
       await waitFor(() =>
         expect(screen.getByRole("button", { name: "Requested in chat" })).toBeDisabled(),
       )
@@ -323,7 +323,7 @@ describe("ControlsPanel()", () => {
         onDiagnose={onDiagnose}
       />,
     )
-    const button = screen.getByRole("button", { name: "Diagnose with Copilot" })
+    const button = screen.getByRole("button", { name: "Diagnose with Claude" })
     fireEvent.click(button)
     expect(button).toBeDisabled()
     fireEvent.click(button)
@@ -346,10 +346,10 @@ describe("ControlsPanel()", () => {
         onDiagnose={onDiagnose}
       />,
     )
-    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
     expect(await screen.findByText("Chat unavailable.")).toHaveAttribute("role", "alert")
     expect(screen.queryByRole("button", { name: "Requested in chat" })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
     await screen.findByRole("button", { name: "Requested in chat" })
     expect(screen.queryByText("Chat unavailable.")).not.toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Retry saving" })).toBeEnabled()
@@ -357,10 +357,10 @@ describe("ControlsPanel()", () => {
 
   it("offers no diagnosis for healthy local controls or shared Build panels", () => {
     const { rerender } = render(<Example onDiagnose={() => Promise.resolve()} />)
-    expect(screen.queryByRole("button", { name: "Diagnose with Copilot" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Diagnose with Claude" })).not.toBeInTheDocument()
     rerender(<Example state={{ ...ready, status: "missing-runtime", runtimeAvailable: false }} />)
     expect(screen.getByText("No supported options runtime found.")).toBeVisible()
-    expect(screen.queryByRole("button", { name: "Diagnose with Copilot" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Diagnose with Claude" })).not.toBeInTheDocument()
   })
 
   it("does not treat an ordinary action exception as a connection failure", () => {
@@ -371,7 +371,7 @@ describe("ControlsPanel()", () => {
       />,
     )
     expect(screen.getByText(/Action failed/)).toBeVisible()
-    expect(screen.queryByRole("button", { name: "Diagnose with Copilot" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Diagnose with Claude" })).not.toBeInTheDocument()
     expect(screen.queryByRole("button", { name: "Retry connection" })).not.toBeInTheDocument()
   })
 
@@ -384,20 +384,20 @@ describe("ControlsPanel()", () => {
       error: "No response.",
     }
     const view = render(<Example state={missing} onDiagnose={onDiagnose} />)
-    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
     await screen.findByRole("button", { name: "Requested in chat" })
     view.rerender(<Example state={ready} onDiagnose={onDiagnose} />)
     expect(screen.queryByRole("button", { name: "Requested in chat" })).not.toBeInTheDocument()
     view.rerender(<Example state={missing} onDiagnose={onDiagnose} />)
-    expect(screen.getByRole("button", { name: "Diagnose with Copilot" })).toBeEnabled()
-    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+    expect(screen.getByRole("button", { name: "Diagnose with Claude" })).toBeEnabled()
+    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
     await screen.findByRole("button", { name: "Requested in chat" })
     const storage = { ...ready, storageError: "Saving failed." }
     view.rerender(<Example state={storage} onDiagnose={onDiagnose} />)
-    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
     await screen.findByRole("button", { name: "Requested in chat" })
     view.rerender(<Example state={storage} diagnosisTarget="/settings" onDiagnose={onDiagnose} />)
-    expect(screen.getByRole("button", { name: "Diagnose with Copilot" })).toBeEnabled()
+    expect(screen.getByRole("button", { name: "Diagnose with Claude" })).toBeEnabled()
     expect(onDiagnose).toHaveBeenCalledTimes(3)
   })
 
@@ -406,7 +406,7 @@ describe("ControlsPanel()", () => {
     const view = render(
       <Example state={{ ...ready, storageError: "Saving failed." }} onDiagnose={onDiagnose} />,
     )
-    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
     await screen.findByText("Chat unavailable.")
     view.rerender(<Example state={ready} onDiagnose={onDiagnose} />)
     expect(screen.queryByText("Chat unavailable.")).not.toBeInTheDocument()
@@ -426,7 +426,7 @@ describe("ControlsPanel()", () => {
       )
       const storage = { ...ready, storageError: "Saving failed." }
       const view = render(<Example state={storage} onDiagnose={onDiagnose} />)
-      fireEvent.click(screen.getByRole("button", { name: "Diagnose with Copilot" }))
+      fireEvent.click(screen.getByRole("button", { name: "Diagnose with Claude" }))
       view.rerender(<Example state={ready} onDiagnose={onDiagnose} />)
       view.rerender(<Example state={storage} onDiagnose={onDiagnose} />)
       await act(async () => {
@@ -434,7 +434,7 @@ describe("ControlsPanel()", () => {
         else fail(new Error("Earlier dispatch failed."))
         await Promise.resolve()
       })
-      expect(screen.getByRole("button", { name: "Diagnose with Copilot" })).toBeEnabled()
+      expect(screen.getByRole("button", { name: "Diagnose with Claude" })).toBeEnabled()
       expect(screen.queryByRole("button", { name: "Requested in chat" })).not.toBeInTheDocument()
       expect(screen.queryByText("Earlier dispatch failed.")).not.toBeInTheDocument()
     },

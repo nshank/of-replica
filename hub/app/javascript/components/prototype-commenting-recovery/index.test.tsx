@@ -34,7 +34,7 @@ describe("CommentingRecovery()", () => {
     )
     expect(screen.queryByRole("button", { name: /retry/i })).not.toBeInTheDocument()
     expect(onFix).not.toHaveBeenCalled()
-    fireEvent.click(screen.getByRole("button", { name: "Fix with Copilot" }))
+    fireEvent.click(screen.getByRole("button", { name: "Fix with Claude" }))
     fireEvent.click(screen.getByRole("button", { name: "Dismiss" }))
     expect(onFix).toHaveBeenCalledOnce()
     expect(onDismiss).toHaveBeenCalledOnce()

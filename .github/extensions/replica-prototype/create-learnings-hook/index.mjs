@@ -108,7 +108,7 @@ export function createLearningsHook(options = {}) {
   const timeoutMs = options.timeoutMs ?? TIMEOUT_MS
   // For each session: how many recalls it started, the newest one whose answer the hook used, and
   // the learnings the hook last added, as sorted "id digest" lines.
-  const sessions = new Map()
+  const sessions = options.sessions ?? new Map()
   async function recall(input) {
     const repositoryPath = readHubObject(input)?.workingDirectory
     if (typeof repositoryPath !== "string" || !repositoryPath) return null

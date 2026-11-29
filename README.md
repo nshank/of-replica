@@ -4,14 +4,16 @@
 
 # Replica: An open-source AI prototyping tool
 
+> **This copy runs on Claude Code.** It's a port of [github/replica](https://github.com/github/replica) by GitHub Design and Microsoft CoreAI Design. The Replica canvas, starters and skills work in [Claude Code](https://code.claude.com/docs) with your Claude account instead of the GitHub Copilot app. Start with **[Use Replica with Claude Code](docs/claude-code.md)**. The Copilot instructions below still apply if you use Copilot.
+
 Turn ideas into interactive prototypes using your own design system. Replica is an open-source, AI-powered prototyping tool created by GitHub Design for designers, product managers, and engineers.
 
-Designers define the guidance using your team's components, patterns, and documentation. Anyone on the product team can then use natural language in the GitHub Copilot app to create and refine prototypes that reflect how your product works. You can start locally without a server, domain, or Replica Hub.
+Designers define the guidance using your team's components, patterns, and documentation. Anyone on the product team can then use natural language in Claude Code (or the GitHub Copilot app) to create and refine prototypes that reflect how your product works. You can start locally without a server, domain, or Replica Hub.
 
 ## What can you do with Replica?
 
 - **Prototype with your design system:** Use your existing components, patterns, and approved guidance to shape AI-generated prototypes.
-- **Turn ideas into interactive experiences:** Describe what you want to explore, then see, test, and refine the result beside your Copilot conversation.
+- **Turn ideas into interactive experiences:** Describe what you want to explore, then see, test, and refine the result beside your Claude conversation.
 - **Collaborate and gather feedback:** Publish prototypes to an optional Replica Hub hosted by your organization, where teammates can explore them and leave comments.
 - **Adapt Replica to your team:** Customize the open-source tooling and guidance to fit your product and workflows.
 
@@ -32,6 +34,8 @@ https://github.com/user-attachments/assets/36547180-aca9-43cc-8931-b538f0883885
 
 You don't need to set up everything at once. Start with the guide that matches your next step: trying Replica locally, setting up hosting, or joining your team's existing repository and Hub.
 
+**[Use Replica with Claude Code](docs/claude-code.md).** Create a prototype repository, install the Replica plugin in Claude Code, and open the canvas.
+
 **[Create your first local prototype](docs/local-prototyping.md).** Use the starter or an existing prototype repository, add team guidance, and build something useful. No Hub required, so it's a quick way to try Replica out.
 
 **[Set up shared hosting and team feedback](docs/prototype-environment.md).** Check hosting needs early, build with your team's design guidance, and connect Hub when it is ready.
@@ -40,19 +44,25 @@ You don't need to set up everything at once. Start with the guide that matches y
 
 If hosting is blocked, you can work locally and connect the same repository later.
 
-### Have Copilot help you get started
+### Have Claude help you get started
 
-Paste this prompt into the GitHub Copilot app, and Copilot will guide you:
+Paste this prompt into Claude Code, and Claude will guide you:
 
 ```text
-Read the Replica README at https://github.com/github/replica. Ask which getting-started path fits my needs, then guide me through it step by step.
+Read the Replica README at https://github.com/nshank/of-replica and its Claude Code guide in docs/claude-code.md. Ask which getting-started path fits my needs, then guide me through it step by step.
 ```
 
 ### What you need
 
-**Local prototyping** uses the [GitHub Copilot app](https://github.com/features/ai/github-app), Git, and Node.js with npm on macOS or Linux. Each walkthrough covers installation and the repository's requirements.
+**Local prototyping** uses [Claude Code](https://code.claude.com/docs) (the Claude desktop app shows the canvas beside the chat) or the [GitHub Copilot app](https://github.com/features/ai/github-app), plus Git and Node.js with npm on macOS or Linux. Each walkthrough covers installation and the repository's requirements.
 
 **Hosted publishing and comments** also need a Linux server, a dedicated domain with wildcard DNS and HTTPS, network access, and GitHub permissions and approvals. The hosting guide starts with these checks.
+
+### Claude requirements
+
+- **App and sign-in:** Claude Code with your Claude account. The canvas opens in the Claude desktop app's Browser pane, or in a browser from the terminal or an IDE.
+- **Canvas buttons:** buttons that message the chat, such as Publish, work best with Claude Code channels, a research preview. Without channels, requests arrive with your next message. See [Use Replica with Claude Code](docs/claude-code.md#4-let-canvas-buttons-talk-to-claude).
+- **Viewing and review:** viewing a finished prototype or reviewing it in Hub does not require Claude or Copilot.
 
 ### Copilot requirements
 
@@ -65,8 +75,8 @@ Read the Replica README at https://github.com/github/replica. Ask which getting-
 
 | Part | What it does |
 | --- | --- |
-| **Starters** | Ready-made apps to build your prototype from, with shared skills for Copilot. |
-| **Replica plugin** | Adds the Replica canvas to Copilot, showing your running prototype beside your conversation. |
+| **Starters** | Ready-made apps to build your prototype from, with shared skills for Claude Code and Copilot. |
+| **Replica plugin** | Adds the Replica canvas to Claude Code (and Copilot), showing your running prototype beside your conversation. |
 | **Replica Hub (optional)** | Hosts published prototypes so your team can try them and leave comments. |
 | **GitHub build action** | Builds prototypes for publishing to Hub. It is not needed for local prototyping. |
 
@@ -87,7 +97,7 @@ See [Hub analytics](hub/docs/analytics.md), [security](hub/docs/security.md), an
 
 ## Support and contributions
 
-Replica is under active development and maintained by GitHub staff. See [Support](SUPPORT.md) for help and questions, or [report a bug](https://github.com/github/replica/issues). Support is limited to the resources described in the support policy.
+Upstream Replica is under active development and maintained by GitHub staff. Report problems with the Claude Code port in [this repository's issues](https://github.com/nshank/of-replica/issues), not upstream. See [Support](SUPPORT.md) for upstream help, or [report an upstream bug](https://github.com/github/replica/issues). Support is limited to the resources described in the support policy.
 
 Tried Replica? [Share your experience](https://survey.alchemer.com/s3/9055055/Replica-feedback).
 
@@ -101,4 +111,4 @@ This project is licensed under the MIT open source license. See [LICENSE](LICENS
 
 ---
 
-_Created by GitHub Design and Microsoft CoreAI Design_
+_Created by GitHub Design and Microsoft CoreAI Design. Claude Code port maintained separately._

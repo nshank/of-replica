@@ -5,6 +5,6 @@ export const creationCopy = {
   disconnected: "Connect to Hub to create a prototype using your team's templates.",
   unavailable: "Templates are unavailable. Check your Hub connection and try again.",
   retry: "Retry templates",
-  sending: "Sending your brief to Copilot...",
-  sent: "Your brief is in this conversation. Continue with Copilot here.",
+  sending: "Sending your brief to Claude...",
+  sent: "Your brief is in this conversation. Continue with Claude here.",
 }

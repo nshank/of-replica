@@ -238,11 +238,11 @@ function errorStatusCode(error) {
 }
 function pickAndPolishCommand(value) {
   if (!isRecord(value) || !isUnknownArray(value.skills))
-    fail("Copilot returned an invalid skill catalog.")
+    fail("Claude returned an invalid skill catalog.")
   const commands = new Set(["replica-pick-and-polish", "replica-prototype:replica-pick-and-polish"])
   let command = null
   for (const skill of value.skills) {
-    if (!isRecord(skill)) fail("Copilot returned an invalid skill catalog.")
+    if (!isRecord(skill)) fail("Claude returned an invalid skill catalog.")
     if (
       !(typeof skill.name === "string" && commands.has(skill.name)) &&
       !(typeof skill.commandName === "string" && commands.has(skill.commandName))
@@ -252,7 +252,7 @@ function pickAndPolishCommand(value) {
       fail("The Replica Pick & polish skill is unavailable in this session.", 409)
     const invocation = skill.commandName ?? skill.name
     if (skill.enabled !== true || typeof invocation !== "string" || !commands.has(invocation))
-      fail("Copilot returned an invalid skill catalog.")
+      fail("Claude returned an invalid skill catalog.")
     command = invocation
   }
   return command
@@ -628,7 +628,7 @@ export function createImprovementNotes(getContext, session, getHub, options = {}
         fail("The prototype checkout changed before its queued fix could start.", 409)
       batch.state = "delivery_unknown"
       batch.deliveryError =
-        "Copilot dispatch may have been interrupted. The fix queue is paused. Review the conversation before retrying."
+        "Claude dispatch may have been interrupted. The fix queue is paused. Review the conversation before retrying."
       record.revision++
       await store.write(`${key}.json`, record)
       await session.send({
@@ -653,7 +653,7 @@ export function createImprovementNotes(getContext, session, getHub, options = {}
       delete batch.deliveryError
     } catch (error) {
       batch.state = "delivery_unknown"
-      batch.deliveryError = `Copilot dispatch failed or its outcome is unknown: ${errorMessage(error)}. The fix queue is paused. Review the conversation before retrying.`
+      batch.deliveryError = `Claude dispatch failed or its outcome is unknown: ${errorMessage(error)}. The fix queue is paused. Review the conversation before retrying.`
     }
     return true
   }

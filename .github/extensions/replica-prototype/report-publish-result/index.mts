@@ -18,9 +18,9 @@ export const PUBLISH_RESULT_OUTCOMES: PublishOutcome[] = ["blocked", "canceled",
 export const MAX_PUBLISH_RESULT_REASON_LENGTH = 300
 
 const outcomeMessages = {
-  blocked: "Copilot stopped before pushing because publishing was blocked.",
+  blocked: "Claude stopped before pushing because publishing was blocked.",
   canceled: "Publishing was canceled before anything was pushed.",
-  failed: "Copilot could not publish this checkout.",
+  failed: "Claude could not publish this checkout.",
 }
 
 export type PublishResultInput = {
@@ -55,11 +55,11 @@ export async function reportPublishResult(
       ? await continuesPublishTarget(context, request.target, currentTarget)
       : samePublishTarget(request.target, currentTarget))
   )
-    throw conflict("No matching publish request is waiting for Copilot. Refresh the canvas status.")
+    throw conflict("No matching publish request is waiting for Claude. Refresh the canvas status.")
   if (request.state === "failed" && request.outcome === outcome && request.error === message)
     return acknowledge(context, false)
   if (request.state !== "requested")
-    throw conflict("No matching publish request is waiting for Copilot. Refresh the canvas status.")
+    throw conflict("No matching publish request is waiting for Claude. Refresh the canvas status.")
 
   const refreshed = await getPrototypeState(context, { refresh: true })
   if (refreshed.publishRequest.state === "idle")

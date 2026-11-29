@@ -9,6 +9,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readlinkSync,
   readdirSync,
   renameSync,
   rmSync,
@@ -340,7 +341,7 @@ function archiveFixture(
 ) {
   const { directory, checkout } = checkoutFixture(t)
   const source = join(directory, "source")
-  const archiveRoot = join(source, "replica-main")
+  const archiveRoot = join(source, "of-replica-main")
   const paths = execFileSync("git", ["ls-files", "-z"], { cwd: checkout }).toString().split("\0").filter(Boolean)
   for (const path of paths) {
     const target = join(archiveRoot, path)
@@ -367,12 +368,12 @@ function archiveFixture(
   }
 
   const archive = join(directory, "replica.tar.gz")
-  execFileSync("tar", ["-czf", archive, "-C", source, "replica-main"])
+  execFileSync("tar", ["-czf", archive, "-C", source, "of-replica-main"])
   if (traversal || unrelatedTraversal || symlink || unrelatedSymlink) {
     let bytes = gunzipSync(readFileSync(archive))
-    const unsafeEntry = symlink ? (linkedEntry === "." ? "replica-main" : `replica-main/${linkedEntry}`)
-      : unrelatedSymlink ? "replica-main/hub/linked"
-      : traversal ? "replica-main/starters/minimal/src/unsafe.txt" : "replica-main/hub/unsafe.txt"
+    const unsafeEntry = symlink ? (linkedEntry === "." ? "of-replica-main" : `of-replica-main/${linkedEntry}`)
+      : unrelatedSymlink ? "of-replica-main/hub/linked"
+      : traversal ? "of-replica-main/starters/minimal/src/unsafe.txt" : "of-replica-main/hub/unsafe.txt"
     let found = false
     for (let offset = 0; offset < bytes.length; ) {
       const header = bytes.subarray(offset, offset + 512)
@@ -391,7 +392,7 @@ function archiveFixture(
           ])
         } else {
           header.fill(0, 0, 100)
-          header.write("replica-main/../unsafe.txt")
+          header.write("of-replica-main/../unsafe.txt")
         }
         header.fill(0x20, 148, 156)
         const checksum = header.reduce((sum, byte) => sum + byte, 0)
@@ -415,7 +416,7 @@ function archiveFixture(
     `#!/bin/sh
 set -eu
 [ "$1" = "-q" ] && [ "$2" = "-fLSs" ] && [ "$3" = "--output" ] &&
-  [ "$5" = "https://github.com/github/replica/archive/refs/heads/main.tar.gz" ]
+  [ "$5" = "https://github.com/nshank/of-replica/archive/refs/heads/main.tar.gz" ]
 cp "$REPLICA_TEST_ARCHIVE" "$4"
 `,
   )
@@ -454,7 +455,11 @@ function assertCopiedFiles(destination, checkout, source = "starters/minimal") {
   const actual = execFileSync("git", ["ls-tree", "-r", "--name-only", "-z", "HEAD"], {
     cwd: destination,
   }).toString().split("\0").filter(Boolean).sort()
-  assert.deepEqual(actual, paths.map(path => path.split("/").slice(2).join("/")).sort())
+  assert.deepEqual(
+    actual,
+    [...paths.map(path => path.split("/").slice(2).join("/")), ".claude/skills"].sort(),
+  )
+  assert.equal(readlinkSync(join(destination, ".claude/skills")), "../.agents/skills")
   for (const path of ["tests", "node_modules", "dist", "starters", "catalog.tsv"]) {
     assert.ok(!existsSync(join(destination, path)), `Leaked source or build directory: ${path}`)
   }

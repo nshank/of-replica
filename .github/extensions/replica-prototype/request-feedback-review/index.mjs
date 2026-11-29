@@ -51,10 +51,10 @@ async function sendReview(session, hub, target, { verifyCurrent } = {}) {
   const catalog = await session.rpc?.skills?.list?.()
   const skills = readHubObject(catalog)?.skills
   if (skills != null && !Array.isArray(skills))
-    throw new Error("Copilot returned an invalid skill catalog.")
+    throw new Error("Claude returned an invalid skill catalog.")
   const skill = skills?.some((value) => {
     const entry = readHubObject(value)
-    if (!entry) throw new Error("Copilot returned an invalid skill catalog.")
+    if (!entry) throw new Error("Claude returned an invalid skill catalog.")
     return (
       (entry.name === "review-hub-feedback" || entry.commandName === "review-hub-feedback") &&
       entry.enabled === true

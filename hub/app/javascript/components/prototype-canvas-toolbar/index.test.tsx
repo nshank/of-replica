@@ -155,7 +155,7 @@ describe("Toolbar()", () => {
           publication={{
             kind: "requested",
             detail:
-              "Copilot received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
+              "Claude received the publish request in chat and has not pushed this branch yet. Follow its progress in chat.",
             label: "Publish",
             action: "none",
           }}

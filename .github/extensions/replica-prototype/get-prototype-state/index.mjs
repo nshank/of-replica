@@ -54,7 +54,7 @@ function resolvePublishStatus(state) {
   if (state.publishRequest.state === "requested") {
     return {
       state: "requested",
-      detail: "Copilot has the request and will continue in chat.",
+      detail: "Claude has the request and will continue in chat.",
     }
   }
   if (state.publishRequest.state === "failed") {
@@ -78,14 +78,14 @@ async function synchronizePublishRequest(context, state) {
     if (!continuing) {
       state.publishRequest.state = "failed"
       state.publishRequest.error =
-        "The publication target changed. Check Copilot chat and retry on the intended checkout."
+        "The publication target changed. Check the Claude chat and retry on the intended checkout."
       return
     }
     state.publishRequest.commitSha = currentTarget.commitSha
     if (Date.now() - Date.parse(state.publishRequest.requestedAt ?? "") >= 10 * 60_000) {
       state.publishRequest.state = "failed"
       state.publishRequest.error =
-        "No completed push was observed. Check Copilot chat and retry when ready."
+        "No completed push was observed. Check the Claude chat and retry when ready."
       return
     } else if (!observedNewPush(state)) {
       return

@@ -8,7 +8,7 @@ export const readinessCopy = {
   publishDetail:
     "To create a share link, publish this prototype to Hub first. Your local preview stays private.",
   publishPermissionUnverified:
-    "This Hub has not confirmed publishing permission. Copilot will check access when publishing and report any permission errors.",
+    "This Hub has not confirmed publishing permission. Claude will check access when publishing and report any permission errors.",
   preparing: "Preparing your prototype",
   ready: "Ready to share",
   readyDetail: "Your prototype is ready to share.",

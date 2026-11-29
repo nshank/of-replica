@@ -809,7 +809,7 @@ esac
       assert.equal(diagnosis.status, 200)
       assert.deepEqual(await diagnosis.json(), { requested: true })
       assert.equal(chat.length, 2)
-      assert.match(chat[1].prompt, /Diagnose with Copilot/)
+      assert.match(chat[1].prompt, /Diagnose with Claude/)
       const { previewUrl, ...reported } = evidence
       assert.ok(chat[1].prompt.includes(JSON.stringify(reported)))
       assert.ok(chat[1].prompt.includes(JSON.stringify(previewUrl)))

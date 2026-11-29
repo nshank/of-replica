@@ -110,7 +110,7 @@ export const publicationExamples: Record<
     },
     hub: publicationHub,
   },
-  "Waiting for Copilot": {
+  "Waiting for Claude": {
     state: {
       ...publicationState,
       stats: {
@@ -137,7 +137,7 @@ export const publicationExamples: Record<
         requestedAt: null,
         commitSha: sha,
         error:
-          "Copilot stopped before pushing because publishing was blocked. The branch cannot fast-forward origin.",
+          "Claude stopped before pushing because publishing was blocked. The branch cannot fast-forward origin.",
       },
     },
     hub: publicationHub,

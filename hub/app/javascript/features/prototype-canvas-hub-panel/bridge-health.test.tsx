@@ -55,7 +55,7 @@ it("waits for loading, validates compatibility, recovers from late responses, an
   }
   await act(() => vi.advanceTimersByTimeAsync(10_000))
   expect(fetch).not.toHaveBeenCalled()
-  expect(screen.queryByRole("button", { name: "Fix with Copilot" })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: "Fix with Claude" })).not.toBeInTheDocument()
   act(() => respond(99))
   expect(screen.getByRole("dialog", { name: "Commenting needs attention" })).toBeInTheDocument()
   act(() => respond(1, "https://untrusted.example"))
@@ -69,7 +69,7 @@ it("waits for loading, validates compatibility, recovers from late responses, an
   act(() => respond())
   expect(screen.getByRole("dialog", { name: "Commenting needs attention" })).toBeInTheDocument()
   act(() => respond(1))
-  expect(screen.queryByRole("button", { name: "Fix with Copilot" })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: "Fix with Claude" })).not.toBeInTheDocument()
   act(() => {
     if (frameRef.current) fireEvent.load(frameRef.current)
   })
@@ -77,7 +77,7 @@ it("waits for loading, validates compatibility, recovers from late responses, an
   expect(screen.getByRole("dialog", { name: "Commenting needs attention" })).toBeInTheDocument()
   expect(fetch).not.toHaveBeenCalled()
   act(() => respond(1))
-  expect(screen.queryByRole("button", { name: "Fix with Copilot" })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: "Fix with Claude" })).not.toBeInTheDocument()
   view.unmount()
 })
 
