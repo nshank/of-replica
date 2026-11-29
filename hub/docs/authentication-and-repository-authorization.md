@@ -24,6 +24,20 @@ For an existing Hub user, a successful uncached response with the creator's exac
 
 Every analytics-destination mutation also requires GitHub identity verification within the last five minutes on the same browser Session or canvas grant. This additional check never replaces repository permission. GitHub may reuse its browser session; it does not guarantee a password or MFA prompt. See [Fresh GitHub authorization](fresh-authorization.md) for the one-use challenge and explicit retry contract.
 
+## Reviewers without GitHub accounts
+
+When a Hub operator configures [Google sign-in](google-sign-in.md), a second sign-in path admits reviewers who have no GitHub account. Google proves their identity and a verified address in one Workspace domain. Each repository's **Reviewers** list, managed by its GitHub administrators, decides which repositories they can read.
+
+```text
+Reviewer sign in:
+browser -> Google OAuth -> Hub admits listed addresses and creates a Session
+
+Open a repository:
+Session -> Hub checks the repository's reviewer list (no GitHub request) -> read access or deny
+```
+
+Reviewers get read access only, never on local repositories, and are never Hub operators. Hub checks the list on every request, without the one-minute cache used for GitHub permissions. Everything else in this page describes GitHub sign-in, which is unchanged.
+
 ## App ownership and repository visibility
 
 GitHub controls who can sign in through Hub's App. Hub checks each person's repository permissions to decide which reviews they can read.

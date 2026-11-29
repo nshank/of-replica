@@ -25,6 +25,8 @@ module HasRepositoryWorkspace
   # Returns active repositories from a cached list of current GitHub permissions.
   def authorized_repositories(configuration, including: nil, cache: Rails.cache)
     repositories = workspace_repositories
+    return reviewer_repositories(repositories, including:) if Current.user.google?
+
     cache_key = [
       "repository-selector",
       Current.user.github_id || Current.user.id,
@@ -78,6 +80,13 @@ module HasRepositoryWorkspace
     else
       repositories.where(github_id: route_ids).to_a
     end
+    authorized << including if including && authorized.exclude?(including)
+    authorized.sort_by(&:name_with_owner)
+  end
+
+  # Lists the repositories whose reviewer list includes this Google-signed-in person.
+  def reviewer_repositories(repositories, including:)
+    authorized = repositories.select { RepositoryReviewer.allows?(_1, Current.user) }
     authorized << including if including && authorized.exclude?(including)
     authorized.sort_by(&:name_with_owner)
   end

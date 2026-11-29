@@ -19,7 +19,7 @@ Other boundaries:
 
 - Hub stores each person's GitHub ID, but not their OAuth token.
 - Learnings makes Copilot requests with `REPLICA_COPILOT_TOKEN`, a token the person who runs Hub provides with only the Copilot requests permission. Hub passes it only to `replica-learning` and never stores it. See [Copilot](copilot.md).
-- Every repository page checks the person's current GitHub access.
+- Every repository page checks the person's current GitHub access. Reviewers who sign in with [Google](google-sign-in.md) are checked against the repository's reviewer list instead, and get read access only.
 - Signed-out pages reveal no setup, installation, or repository details.
 - If GitHub cannot confirm access, Hub denies that repository request.
 - With a private organization App, every organization member can read a public repository's Hub reviews. See [App ownership and repository visibility](authentication-and-repository-authorization.md#app-ownership-and-repository-visibility) before connecting repositories or changing visibility.

@@ -14,3 +14,7 @@ json.pauseAnimationLabel t("home.index.pause_animation")
 json.resumeAnimationLabel t("home.index.resume_animation")
 json.signInPath(local_mode ? local_authentication_path : github_authentication_path)
 json.authenticityToken form_authenticity_token
+if GoogleSignIn.enabled?
+  json.googleSignInPath google_authentication_path
+  json.googleSignInLabel t("home.index.google_sign_in")
+end

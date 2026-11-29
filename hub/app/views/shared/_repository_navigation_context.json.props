@@ -9,6 +9,10 @@ json.analyticsLabel t("analytics.heading")
 json.analyticsPath \
   (repository.authorization.sufficient?(permission, minimum: :admin) ?
     repository_analytics_path(repository.route_id) : nil)
+json.reviewersLabel t("repository_reviewers.heading")
+json.reviewersPath \
+  (GoogleSignIn.enabled? && !repository.local? && repository.authorization.sufficient?(permission, minimum: :admin) ?
+    repository_reviewers_path(repository.route_id) : nil)
 json.learningsLabel t("learnings.heading")
 json.learningsPath \
   (repository.authorization.sufficient?(permission, minimum: :admin) && Learning.available_for?(repository) ?

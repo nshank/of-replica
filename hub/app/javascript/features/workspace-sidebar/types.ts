@@ -7,6 +7,8 @@ export interface RepositoryNavigationContext {
   analyticsPath?: string | null
   learningsLabel?: string
   learningsPath?: string | null
+  reviewersLabel?: string
+  reviewersPath?: string | null
   newPrototypeLabel: string
   newPrototypePath: string | null
   prototypesLabel: string
@@ -33,6 +35,7 @@ export interface WorkspaceSidebarData extends WorkspaceAccountData, RepositoryIn
     | "analytics"
     | "notifications"
     | "learnings"
+    | "reviewers"
     | "security"
     | "audit"
     | "admins"

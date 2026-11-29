@@ -1,4 +1,5 @@
-# Checks a user's current GitHub permission for one installed repository.
+# Checks a user's current GitHub permission for one installed repository. Google-signed-in
+# reviewers have no GitHub permission; their access comes from the repository's reviewer list.
 class Repository::Authorization < ActiveRecord::AssociatedObject
   CACHE_TTL = 1.minute
   PERMISSION_LEVELS = { "none" => 0, "read" => 1, "write" => 2, "admin" => 3 }.freeze
@@ -26,10 +27,17 @@ class Repository::Authorization < ActiveRecord::AssociatedObject
   )
     return "none" if record.installation_state != "active"
     if LocalDevelopment.enabled?
-      local_user = user&.persisted? && user.github_id.nil?
+      local_user = user.is_a?(User) && user.persisted? && user.local?
       return local_user && record.local? &&
         LocalDevelopment.repository_available?(record.local_path, identity: record.local_identity) ? "admin" : "none"
     end
+
+    # Reviewers never reach GitHub, and the list is read live so removal applies at once.
+    if user.is_a?(User) && user.google?
+      @share_link_creation_proof = nil if fresh
+      return RepositoryReviewer.allows?(record, user) ? "read" : "none"
+    end
+    return "none" if user.nil? || user.github_id.nil?
 
     if fresh
       creator = registered_user(user)
@@ -44,6 +52,8 @@ class Repository::Authorization < ActiveRecord::AssociatedObject
 
   # Avoids fetching selector permissions that are still cached.
   def cached_permission(user, cache: Rails.cache)
+    return if user.is_a?(User) && user.google?
+
     cache.read(cache_key(user))
   end
 

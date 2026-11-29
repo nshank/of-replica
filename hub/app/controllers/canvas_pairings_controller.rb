@@ -4,6 +4,9 @@ class CanvasPairingsController < SuperglueController
 
   # @route GET /canvas/pair/:user_code (canvas_pairing)
   def show
+    # Google-signed-in reviewers only review in Hub; the canvas is for prototype creators.
+    return head :forbidden if Current.user.google?
+
     @pairing = pending_pairing
     return head :gone if @pairing.nil?
     head :not_found if !@pairing.repository.authorization.authorized?(Current.user, fresh: true)
@@ -11,6 +14,8 @@ class CanvasPairingsController < SuperglueController
 
   # @route POST /canvas/pair/:user_code (approve_canvas_pairing)
   def approve
+    return head :forbidden if Current.user.google?
+
     pairing = pending_pairing
     return head :gone if pairing.nil?
     generation = SessionRevocation.current.generation

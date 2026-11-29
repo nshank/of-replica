@@ -7,7 +7,7 @@ The [shared contributor guides](../../docs/README.md) apply across Replica. This
 - **Operate Hub:** [Deployment](deployment.md), [server-side tracing](deployment.md#optional-server-side-tracing), [GitHub App setup](github-app-setup.md), [security](security.md), and [backups](backups-and-restore.md).
 - **Manual installation and maintenance:** [Linux VM installation](manual-vm-installation.md), [Azure DNS and HTTPS](azure-vm-deployment.md), [image updates](manual-updates.md), and [source builds and patches](source-image-builds.md). Use [GitHub App setup](github-app-setup.md#manual-creation-and-connection) for manual App registration or connection.
 - **GitHub and Builds:** [App setup](github-app-setup.md), [access](authentication-and-repository-authorization.md), [discovery](build-discovery.md), [Actions](github-actions-builds.md), and [storage](artifact-storage.md).
-- **Review:** [Gallery](gallery.md), [previews](preview-serving.md), [collaboration](review-collaboration.md), and [share links](share-links.md).
+- **Review:** [Gallery](gallery.md), [previews](preview-serving.md), [collaboration](review-collaboration.md), [share links](share-links.md), and [Google sign-in for reviewers](google-sign-in.md).
 - **Analytics:** [Repository activity events](analytics.md).
 - **Learnings:** [Suggestions from review comments](learnings.md), through the Hub's [Copilot connection](copilot.md).
 - **Hub administration:** [Administrator roles, enrollment, and security audit](security-audit.md), [end all sessions](session-revocation.md), [offboarding procedure](deployment.md#offboard-a-person-or-contain-a-reported-suspension), [App maintenance and emergency recovery](github-app-setup.md#routine-app-administration), and [Copilot](copilot.md).

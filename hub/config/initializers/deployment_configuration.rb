@@ -128,3 +128,16 @@ else
   raise \
     "REPLICA_ARTIFACT_STORE must be local or azure: #{Rails.configuration.x.artifact_store.inspect}"
 end
+
+google_sign_in = Rails.configuration.x.google_sign_in
+google_values = google_sign_in.values_at(:client_id, :client_secret, :allowed_domain)
+if google_values.any?(&:present?)
+  if google_values.any?(&:blank?)
+    raise "REPLICA_GOOGLE_CLIENT_ID, REPLICA_GOOGLE_CLIENT_SECRET, and REPLICA_GOOGLE_ALLOWED_DOMAIN must be set together"
+  end
+  # Keep in sync with GoogleSignIn::DOMAIN_FORMAT.
+  google_domain_format = /\A(?=.{1,253}\z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\z/
+  if !google_sign_in[:allowed_domain].match?(google_domain_format)
+    raise "REPLICA_GOOGLE_ALLOWED_DOMAIN must be one domain, such as example.org"
+  end
+end

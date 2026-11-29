@@ -3,6 +3,7 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "webmock/minitest"
 require_relative "support/github_request_stubs"
+require_relative "support/google_sign_in_stubs"
 require_relative "support/learning_test_helpers"
 
 WebMock.disable_net_connect!(allow_localhost: true)
@@ -14,5 +15,6 @@ module ActiveSupport
 
     include Oaken.loader.test_setup
     include GithubRequestStubs
+    include GoogleSignInStubs
   end
 end

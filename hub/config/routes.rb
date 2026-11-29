@@ -30,6 +30,8 @@ Rails.application.routes.draw do
     post "auth/github", to: "github_authentications#create", as: :github_authentication
     post "auth/local", to: "local_authentications#create", as: :local_authentication
     get "auth/github/callback", to: "github_authentications#callback", as: :github_authentication_callback
+    post "auth/google", to: "google_authentications#create", as: :google_authentication
+    get "auth/google/callback", to: "google_authentications#callback", as: :google_authentication_callback
     get "setup/manual", to: "github_app_setup#manual", as: :manual_setup
     post "setup/manual", to: "github_app_setup#import"
     resource :session, only: :destroy
@@ -105,6 +107,10 @@ Rails.application.routes.draw do
       resource :analytics, only: :show, controller: "analytics" do
         resources :destinations, only: %i[create update destroy],
           controller: "analytics_destinations", constraints: { id: /\d+/ }
+      end
+      resource :reviewers, only: :show, controller: "repository_reviewers" do
+        resources :entries, only: %i[create destroy],
+          controller: "repository_reviewer_entries", constraints: { id: /\d+/ }
       end
       resource :learnings, only: :show do
         resources :runs, only: :create, controller: "learning_runs"

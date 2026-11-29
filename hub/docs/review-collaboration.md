@@ -35,6 +35,8 @@ In Hub and the Copilot canvas, **Mark as unread** is the first action in the sta
 
 ## Mentions and inbox
 
+Reviewers who sign in with [Google](google-sign-in.md) can't be @mentioned and don't receive inbox notifications yet. They can still mention GitHub collaborators, and GitHub users are notified of their replies and reactions.
+
 In Hub and the Copilot canvas, type `@` in a new comment, reply, or edit to choose a GitHub repository collaborator. People do not need a Hub account to appear. For repositories where GitHub cannot enumerate every reader, type a login directly; Hub verifies that account's current repository access when saving. Unrecognized or ineligible logins remain plain text. Valid mentions are highlighted, while the saved body remains plain text.
 
 If mention suggestions fail to load, Tab moves from the composer to Retry without closing the popup or changing the draft. Shift+Tab returns to the composer; Escape closes the popup and returns focus there.

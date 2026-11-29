@@ -170,7 +170,7 @@ class Prototype < ApplicationRecord
 
   # Reports whether a current collaborator may manage this Prototype's share links.
   def share_links_manageable_by?(user, repository_permission:)
-    return false if !reviewable? || repository.local?
+    return false if !reviewable? || repository.local? || user.github_id.nil?
 
     authorization = repository.authorization
     return false if !authorization.sufficient?(repository_permission, minimum: :read)
