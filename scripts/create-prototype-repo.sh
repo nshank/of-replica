@@ -133,17 +133,24 @@ if [[ $count -eq 0 ]]; then
   exit 1
 fi
 
+if [[ -e "$temporary/files/.claude/skills" || -L "$temporary/files/.claude/skills" ]]; then
+  printf 'Starter file collision: .claude/skills\n' >&2
+  exit 1
+fi
+mkdir -p -- "$temporary/files/.claude"
+# Claude Code reads project skills from .claude/skills; share the canonical .agents/skills.
+ln -s ../.agents/skills "$temporary/files/.claude/skills"
+
 git init -q --initial-branch=main "$temporary/files"
 mkdir -- "$destination"
 created="$destination"
 cp -Rp -- "$temporary/files/." "$destination/"
 if ! git -C "$destination" add --force --all -- . ||
-   ! git -C "$destination" commit -q -m "chore: initialize prototype" \
-     -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"; then
+   ! git -C "$destination" commit -q -m "chore: initialize prototype"; then
   printf 'Could not create the initial commit. Check the Git error above, configure user.name and user.email or resolve signing or hook failures, then rerun the installer. The incomplete destination will be removed.\n' >&2
   exit 1
 fi
 created=""
 
 printf 'Created %s from %s (%s) with %s files committed on main in a new Git repository.\n' "$destination" "$starter_name" "$starter_id" "$count"
-printf 'Start a new agent session in that directory. Follow AGENTS.md and README.md to run the included app.\n'
+printf 'Start a new Claude Code session in that directory and trust it so the Replica plugin is offered. Follow CLAUDE.md, AGENTS.md and README.md to run the included app.\n'

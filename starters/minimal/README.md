@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. In Copilot, complete the [canvas preflight](REPLICA.md#canvas-preflight) before preview startup. Show the requested route before ordinary UI edits and keep the preview on that route.
+Open the URL printed by Vite. In Claude Code or Copilot, complete the [canvas preflight](REPLICA.md#canvas-preflight) before preview startup. Show the requested route before ordinary UI edits and keep the preview on that route.
 
 ## Validate changes
 

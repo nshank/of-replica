@@ -77,7 +77,7 @@ validation and unverified behavior rather than claiming success.
 
 ## Replica prototype canvas
 
-Except for [narrow edits](#narrow-edits) and source-only tasks, complete the [canvas preflight](REPLICA.md#canvas-preflight) before UI edits, preview startup or opening a preview in Copilot. Use `replica-prototype` to open the actual running preview URL.
+Except for [narrow edits](#narrow-edits) and source-only tasks, complete the [canvas preflight](REPLICA.md#canvas-preflight) before UI edits, preview startup or opening a preview. Use `replica-prototype` to open the actual running preview URL. In Claude Code, that is the plugin's `open_canvas` tool; show the user the URL it returns.
 
 Session setup owns plugin installation and CLI enablement; agents check canvas availability and explain recovery using the preflight's missing-canvas instructions. In a canvas-capable host, stop before UI edits or preview startup until the canvas is available. Skills such as `review-hub-feedback` keep their own missing-canvas blocker rules.
 
@@ -154,7 +154,7 @@ those checks as unverified rather than installing tools or claiming a pass.
 The optional `agent-browser` CLI follows the shared workflow's narrower policy.
 
 Existing automated test suites, CI and build-artifact capture keep their
-configured drivers: they run without the Copilot canvas host. Canvas-first
+configured drivers: they run without the canvas host. Canvas-first
 governs interactive agent work, not replacing reproducible headless pipelines.
 
 ## Setup and prototype work

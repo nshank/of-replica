@@ -1,12 +1,13 @@
 ---
 name: browser-canvas-validation
-description: "Use the Copilot browser canvas first for rendered route checks, interaction tests, screenshots and visual, responsive or accessibility evidence. Use configured isolated Playwright MCP only when the canvas is unavailable for a required check."
+description: "Use the host's browser canvas (the Copilot browser canvas, or the Claude desktop Browser pane or Claude in Chrome) first for rendered route checks, interaction tests, screenshots and visual, responsive or accessibility evidence. Use configured isolated Playwright MCP only when the canvas is unavailable for a required check."
 ---
 
 # Browser canvas validation
 
-Canvas inspection requires a Copilot host exposing the browser canvas. It is not
-a universal browser API. A repository-configured isolated Playwright MCP fallback
+Canvas inspection requires a host with a built-in browser: the Copilot browser
+canvas, or in Claude Code the desktop app's Browser pane or Claude in Chrome. It
+is not a universal browser API. A repository-configured isolated Playwright MCP fallback
 can cover authorized checks only when the canvas is unavailable for that check.
 This policy also governs browser evidence gathered by other skills and agent
 work. Existing automated suites and CI/capture drivers remain unchanged.

@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Use a Node.js version matching `engines.node` in [package.json](package.json). In Copilot, complete the [canvas preflight](REPLICA.md#canvas-preflight) before starting a preview. Open the URL printed by the server; the default port is `5174`.
+Use a Node.js version matching `engines.node` in [package.json](package.json). In Claude Code or Copilot, complete the [canvas preflight](REPLICA.md#canvas-preflight) before starting a preview. Open the URL printed by the server; the default port is `5174`.
 
 ## Validate changes
 

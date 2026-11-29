@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "replica": {
+      "source": {
+        "source": "github",
+        "repo": "nshank/of-replica"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "replica-prototype@replica": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if [ -d node_modules ]; then echo 'App dependencies: already installed.'; else npm ci >&2 && echo 'App dependencies: installed with npm ci.' || echo 'App dependencies: npm ci failed. Run npm ci and fix the error it reports.'; fi",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

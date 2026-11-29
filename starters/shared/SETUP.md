@@ -23,7 +23,7 @@ Only unauthenticated loopback previews are supported. Cookies and authorization 
 
 The proxy has a different origin and does not copy original-server localStorage. Hardcoded upstream assets, custom HMR ports or origin-dependent CORS may need app-specific support. Report the specific policy or origin limitation.
 
-**Fix with Copilot** requests scoped diagnosis. Repairs and repository commands need separate approval. **Dismiss** leaves the preview usable. Neither action commits, pushes or publishes. Hub authorization and a matching imported Build remain required for review actions.
+**Fix with Claude** requests scoped diagnosis. Repairs and repository commands need separate approval. **Dismiss** leaves the preview usable. Neither action commits, pushes or publishes. Hub authorization and a matching imported Build remain required for review actions.
 
 ### Options
 

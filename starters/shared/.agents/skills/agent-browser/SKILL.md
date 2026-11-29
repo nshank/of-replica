@@ -1,6 +1,6 @@
 ---
 name: agent-browser
-description: "Use for explicit agent-browser CLI checks or a named browser capability neither the Copilot canvas nor configured Playwright MCP can supply. Ordinary rendered checks and browser selection belong to browser-canvas-validation."
+description: "Use for explicit agent-browser CLI checks or a named browser capability neither the host browser canvas nor configured Playwright MCP can supply. Ordinary rendered checks and browser selection belong to browser-canvas-validation."
 ---
 
 # agent-browser

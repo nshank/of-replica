@@ -6,23 +6,34 @@ Use the app's README for its run commands, framework and examples. Follow [agent
 
 Open the actual running prototype URL in the Replica canvas. Its installed extension connects ordinary Vite dev/preview and static HTML servers through a separate local preview origin. Multiple previews get independent proxies; closing one does not stop any prototype server or another preview.
 
-Options use public JSON definitions. The Copilot plugin supplies local integration, while Hub supplies retained Build integration and authorization.
+Options use public JSON definitions. The Replica plugin supplies local integration, while Hub supplies retained Build integration and authorization.
 
 The preview's browser origin differs from the original address. Original-origin storage is not copied, and origin-dependent apps may need additional support. Only unauthenticated loopback previews are supported; restrictive script/framing policies and invalid HTTPS certificates remain blockers. See [Canvas commenting setup](SETUP.md#canvas-commenting) for connection and readiness checks.
 
-After you review and accept `.github/github-app.yml`, session setup checks the Replica plugin before installing app dependencies. An enabled installation needs one local CLI check and no network requests.
+### Claude Code setup
 
-If `copilot` is missing from `PATH`, setup checks npm's global installation path and reuses an existing CLI there. Only if neither location has the CLI does setup run `npm install -g @github/copilot`. Setup does not reinstall an existing CLI, use sudo, install Node.js or change shell configuration. The npm global installation directory must be writable when installation is needed.
+This repository's `.claude/settings.json` registers the `replica` plugin marketplace (`nshank/of-replica`) and enables `replica-prototype@replica`. When you trust the folder at the start of a Claude Code session, Claude Code offers to install the plugin. Accept it, then start a new session so the plugin's tools load. To install it yourself, run these commands outside a Claude Code session:
 
-Setup enables a disabled marketplace installation or installs a missing one from `github/replica`. It preserves an existing marketplace's branch or release pin and stops plugin setup on conflicting sources or CLI errors. For an organization-required pin, register the approved marketplace before setup.
+```sh
+claude plugin marketplace add nshank/of-replica
+claude plugin install replica-prototype@replica
+```
 
-Outside automatic session setup, run `node scripts/setup-replica-plugin.mjs` manually. The script requires Node.js and npm and uses no agent. Installation commands run without interactive input and have bounded timeouts; approval or policy failures need user action.
+The same settings file runs `npm ci` once at session start when `node_modules` is missing. Its result appears in the session context.
 
-Session startup runs `node scripts/setup-replica-plugin.mjs --startup`. It always attempts `npm ci`, even if CLI installation or plugin setup fails. If dependencies install successfully, startup completes without a hard error, but the Replica canvas remains unavailable until plugin setup succeeds. Dependency installation failures still fail startup.
+The plugin adds the canvas as tools on its `replica` MCP server. `open_canvas` returns a local URL. In the Claude desktop app, open that URL in the Browser pane beside the chat. In the terminal or an IDE, open it in a browser. Every canvas action named in these instructions is a tool with the same name that takes `instanceId` and `input`.
 
-After `npm ci` finishes, the script prints a final summary of dependency installation and Replica plugin setup, including failure reasons and recovery commands. Plugin installation success does not prove that the current session loaded the canvas; the summary includes the separate activation steps.
+Canvas buttons such as **Publish**, **Fix all**, **Create** and **Fix with Claude** send requests to the conversation. They arrive right away when Claude Code was started with the plugin's channel enabled:
 
-Agents do not automatically receive this output. Open the app's setup output to diagnose failures, then rerun `node scripts/setup-replica-plugin.mjs` after resolving them. Running that script without `--startup` only sets up the plugin and still exits nonzero on failure. For manual installation, updates or source changes, follow the [plugin guide](https://github.com/github/replica/blob/main/.github/extensions/replica-prototype/README.md#install). Keep only one Replica provider active.
+```sh
+claude --dangerously-load-development-channels plugin:replica-prototype@replica
+```
+
+Without the channel, the request waits and arrives with your next message. Typing any short message such as "go" delivers it. Each request carries an ID; call `acknowledge_canvas_request` with it before doing the work.
+
+### Copilot setup
+
+The Copilot app path still works. After you review and accept `.github/github-app.yml`, Copilot session setup runs `node scripts/setup-replica-plugin.mjs --startup`, which installs the Copilot plugin and then runs `npm ci`. See the [plugin guide](https://github.com/nshank/of-replica/blob/main/.github/extensions/replica-prototype/README.md#install) for manual installation.
 
 ## Canvas preflight
 
@@ -30,11 +41,11 @@ Agents complete this gate before ordinary UI edits, prototype preview, publishin
 
 When `replica-prototype` is available, discover its capabilities before the first required operation and reuse the same-provider schema in this session. Rediscover after a provider reload/reconnect, schema mismatch or explicit request to check for changed capabilities; a timeout alone does not invalidate a schema. Use the existing provider without reinstalling or updating it. If several providers are available, ask which to keep before changing plugin or extension settings.
 
-When the canvas is missing in a canvas-capable host, stop before UI edits or preview startup and tell the user: Open **Customization**, select **Installed** in the top-left bar, and make sure both the **Replica plugin** and the **Replica extension** are enabled. These are separate switches; CLI plugin enablement does not prove that the extension or canvas is available. If Replica is absent from Installed, ask the user to check the session setup output, resolve any reported CLI or policy error, and rerun setup. Agents leave installation and enablement to the setup script and user controls.
+When the canvas tools are missing in Claude Code, stop before UI edits or preview startup. Tell the user to run `/plugin`, check that `replica-prototype@replica` is installed and enabled, and start a new session. If it is not installed, give them the two install commands from [Claude Code setup](#claude-code-setup). Leave installation and enablement to the user.
 
-If the canvas is still missing after enabling both, ask the user to start a fresh Copilot session. CLI changes apply to future sessions; setup success is not evidence that the current session loaded the canvas. Discover the canvas again after the user changes settings, and resume only when it is available.
+In the Copilot app, tell the user to open **Customization**, select **Installed**, and make sure both the **Replica plugin** and the **Replica extension** are enabled, then start a fresh Copilot session.
 
-If the host lacks canvas support or Copilot plugin management, report the limitation and use the supported local preview workflow. If an available Replica canvas fails to open after the documented connection checks, disclose the runtime blocker and use a browser preview. Browser fallback does not bypass plugin setup, pending approval or a required fresh session. This preflight does not authorize plugin installation, updates, source migration, Hub approval or publication. Skills that exclude setup, such as `review-hub-feedback`, keep their own rules and report a missing canvas as a blocker instead.
+Discover the canvas again after the user changes settings, and resume only when it is available. If the host cannot run the plugin, report the limitation and use the supported local preview workflow. If an available Replica canvas fails to open after the documented connection checks, disclose the runtime blocker and use a browser preview. Browser fallback does not bypass plugin setup, pending approval or a required fresh session. This preflight does not authorize plugin installation, updates, source migration, Hub approval or publication. Skills that exclude setup, such as `review-hub-feedback`, keep their own rules and report a missing canvas as a blocker instead.
 
 ## Connect to Hub
 
@@ -49,7 +60,7 @@ Repository maintainers can merge this `.github/replica.json` into the repository
 }
 ```
 
-Keep `.github/github-app.yml` for Copilot app behavior; it needs no Hub keys or connection scripts. The canvas reads Replica configuration from the origin repository's default branch through authenticated `gh`, not from local prototype edits. The repository must already be installed in Hub.
+Keep `.github/github-app.yml` for Copilot app users; it needs no Hub keys or connection scripts. The canvas reads Replica configuration from the origin repository's default branch through authenticated `gh`, not from local prototype edits. The repository must already be installed in Hub.
 
 Authors open a running local prototype in the canvas and approve the displayed repository and code in their browser; no Hub URL entry, prototype commit, push or registration is required for pairing. The machine-local connection is then reused across branches and sessions, renewing until revoked or inactive for 30 days.
 
@@ -85,7 +96,7 @@ The proposal skill changes only reusable repository guidance. It does not fix pr
 
 The panel is named **Options**. Ask the AI for either "options" or "controls", or use `/prototype-controls`: "add options to switch between empty and populated scenarios", "add a slider for the item count", or "add a dropdown to switch seed data". The skill creates options in Replica's panel and wires them to the prototype's rendering, state or authorized data sources. Product UI fields and filters are separate from prototype configuration. Press **O** in the canvas or preview to toggle Options when not typing or using a menu, dialog or active selection.
 
-Put version-1 definitions in `public/controls.replica.json`. Each control binds ordinary app behavior: a native field/button, CSS property, query/hash setting or optional app-owned API. The Copilot plugin and Hub inject one shared adapter. See the [authoring reference](.agents/skills/prototype-controls/references/authoring.md).
+Put version-1 definitions in `public/controls.replica.json`. Each control binds ordinary app behavior: a native field/button, CSS property, query/hash setting or optional app-owned API. The Replica plugin and Hub inject one shared adapter. See the [authoring reference](.agents/skills/prototype-controls/references/authoring.md).
 
 Canvas and Hub store ordinary overrides in the prototype URL as `rc.<scope>.<controlId>`. Absent overrides use JSON defaults. Edits preserve history state without reload or extra history entries. Back/Forward restores settings; reset-all removes overrides and resets inactive sets too. Hidden conditional values return to defaults; ordinary page unmount and return preserves values. Existing private Controls value files remain untouched.
 
@@ -97,11 +108,11 @@ Keep the visual preview open. Use the browser canvas first for agent-driven rend
 
 When a required capability is unavailable, or inspection remains unreadable after one bounded same-panel recovery attempt, disclose the blocker and use the copied [Playwright MCP setup](.github/README.md) only for affected checks on the exact authorized route in a separate, agent-owned isolated browser. Review and trust the configuration and start a fresh session to discover its actual tools. Do not inherit authentication or replay a timed-out interaction. Report unavailable checks as unverified; tool discovery alone is not a browser pass.
 
-Existing automated suites, CI and build-artifact capture keep their configured drivers because they run without the Copilot canvas host.
+Existing automated suites, CI and build-artifact capture keep their configured drivers because they run without the canvas host.
 
 ## Product guidance and skills
 
-Skills and context templates are committed with the app, not installed by npm or pinned by a separate lockfile. Copilot CLI, the Copilot app and VS Code discover `.agents/skills/` when an agent starts. Start a new agent session after copying the starter or updating skills.
+Skills and context templates are committed with the app, not installed by npm or pinned by a separate lockfile. Copilot CLI, the Copilot app and VS Code discover `.agents/skills/` when an agent starts. Claude Code discovers the same skills through the `.claude/skills` link. Start a new agent session after copying the starter or updating skills.
 
 Follow the app's supplied design-system skills and active `.agents/context/` guidance when present. These describe its included example, not your team's product policy. Minimal includes research templates rather than approved product context. Shared authoring skills stop on missing required context rather than inventing policy.
 
