@@ -1,5 +1,7 @@
 # Set up shared hosting and team feedback
 
+> **Using Claude Code?** Follow [Use Replica with Claude Code](claude-code.md). It replaces the Copilot app steps below (installing the plugin and opening the canvas). The rest of this guide applies to both.
+
 Set up Replica so your team can build prototypes with its design system, share them, and collect feedback. This guide walks you through each step, from checking hosting requirements to publishing your first prototype.
 
 - **Trying Replica locally?** Follow [Create your first local prototype](local-prototyping.md).
@@ -82,7 +84,7 @@ The new folder is an independent local Git repository with the copied files save
 1. In a terminal, go to the directory where you want the new folder created, then download the installer:
 
    ```sh
-   curl -fLSs https://raw.githubusercontent.com/github/replica/main/scripts/install-starter.sh -o install-starter.sh
+   curl -fLSs https://raw.githubusercontent.com/nshank/of-replica/main/scripts/install-starter.sh -o install-starter.sh
    ```
 
 2. Review the installer, then list the available apps:

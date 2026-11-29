@@ -1,5 +1,7 @@
 # Set up a prototype repository
 
+> **Using Claude Code?** Follow [Use Replica with Claude Code](claude-code.md). It replaces the Copilot app steps below (installing the plugin and starting a fresh session). The rest of this guide applies to both.
+
 Copilot uses this guide to create a repository from the Replica starter or continue setup in an existing repository on your behalf. **The numbered steps below are instructions for Copilot.** They cover repository checks, your approvals, local preview, and the handoff to a fresh session.
 
 The first goal is to verify that the starter app, or the app in the existing repository, runs locally in the Replica canvas. Copilot then continues with the product guidance, starting pages, or publishing you requested. **Local prototyping does not need Hub or a GitHub repository.**
@@ -36,7 +38,7 @@ Create the starter only when a new repository is needed, using the destination a
 Download the installer:
 
 ```sh
-curl -fLSs https://raw.githubusercontent.com/github/replica/main/scripts/install-starter.sh -o install-starter.sh
+curl -fLSs https://raw.githubusercontent.com/nshank/of-replica/main/scripts/install-starter.sh -o install-starter.sh
 ```
 
 Review the installer, then run it with a new project folder name. The destination must not exist, and its parent folder must exist:

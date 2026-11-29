@@ -1,5 +1,7 @@
 # Create your first local prototype
 
+> **Using Claude Code?** Follow [Use Replica with Claude Code](claude-code.md). It replaces the Copilot app steps below (installing and enabling the plugin, opening the canvas). The rest of this guide applies to both.
+
 This guide walks you through running a prototype locally, adding your team's design-system guidance, and building a useful first prototype. You can start from the Replica starter or use a prototype repository your team already maintains.
 
 You'll use the **Replica canvas**, a panel in the GitHub Copilot app that shows your running prototype beside your conversation. It is included in the Replica plugin. Step 3 below covers installing the plugin if needed and enabling the canvas.
@@ -47,7 +49,7 @@ The new folder is an independent local Git repository with the copied files save
 1. In a terminal, go to the directory where you want the new folder created, then download the installer:
 
    ```sh
-   curl -fLSs https://raw.githubusercontent.com/github/replica/main/scripts/install-starter.sh -o install-starter.sh
+   curl -fLSs https://raw.githubusercontent.com/nshank/of-replica/main/scripts/install-starter.sh -o install-starter.sh
    ```
 
 2. Review the installer, then list the available apps:

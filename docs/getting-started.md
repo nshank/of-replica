@@ -1,5 +1,7 @@
 # Join your team's Replica environment
 
+> **Using Claude Code?** Follow [Use Replica with Claude Code](claude-code.md). It replaces the Copilot app steps below (installing the plugin and opening the canvas). The rest of this guide applies to both.
+
 Create an interactive prototype with GitHub Copilot, publish it to Replica Hub, and collect feedback from your team. This guide helps you join your organization's prototyping environment and create your first shared prototype.
 
 * Starting on your own? Follow [Create your first local prototype](local-prototyping.md), which needs no Hub.
