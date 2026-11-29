@@ -32,6 +32,8 @@ Use sample data for prototypes. Do not include passwords or access keys from liv
 
 ### If hosting is blocked
 
+If your team can't run a server, [share prototypes on Vercel](vercel.md) instead. Vercel builds, hosts and collects comments on each prototype branch, without Hub.
+
 You can keep working while hosting is arranged:
 
 - **Build locally:** Follow steps 2 through 4 below, and prepare starting pages in step 9 if useful.

@@ -8,6 +8,8 @@ These guides apply across the Replica monorepo. Start with [Contributing](../CON
 
 [Set up shared hosting and team feedback](prototype-environment.md) starts with hosting requirements, then team guidance and a useful local prototype. Teams can arrange hosting alongside that work, then connect Hub, publish, and invite teammates.
 
+[Share prototypes on Vercel](vercel.md) builds, hosts and collects comments on each prototype branch with Vercel, without running Hub.
+
 [Join your team's Replica environment](getting-started.md) walks authors through using an existing team repository and Hub, creating and publishing a prototype, sharing feedback, and adding controls.
 
 [Set up a prototype repository](prototype-repository-setup.md) is the supporting agent guide for new or existing repository targets, starter installation, session handoff, and verification. People following the walkthroughs above do not need to follow its agent instructions.
